@@ -739,24 +739,46 @@ st.markdown(
         line-height: 1.2;
     }
 
-    /* Navigation container */
-   .st-key-top_navigation {
+    /* Navigation container */s
+    .st-key-top_navigation {
         position: fixed !important;
         top: 0 !important;
         left: 0 !important;
-        right: 340px !important;
+        width: calc(100vw - 360px) !important;
+        max-width: calc(100vw - 360px) !important;
+        box-sizing: border-box !important;
         z-index: 10 !important;
     
         background: #F5F0E6 !important;
         border-bottom: 1px solid #DED4C5;
         padding: 0.65rem 1.5rem 0.65rem 2.6rem !important;
+    
+        overflow: hidden !important;
     }
-
+    
+    .st-key-top_navigation > div {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+    }
+    
+    .st-key-top_navigation [data-testid="stHorizontalBlock"] {
+        width: 100% !important;
+        min-width: 0 !important;
+        flex-wrap: nowrap !important;
+        gap: 0.45rem !important;
+    }
+    
+    .st-key-top_navigation [data-testid="column"] {
+        min-width: 0 !important;
+    }
+    
     /* Navigation links */
     .st-key-top_navigation [data-testid="stPageLink"] {
         margin: 0 !important;
     }
-
+    
+    /* Link styling */
     .st-key-top_navigation [data-testid="stPageLink"] a {
         min-height: 42px !important;
         padding: 0.35rem 0.4rem !important;
@@ -764,27 +786,28 @@ st.markdown(
         align-items: center !important;
         justify-content: center !important;
         white-space: nowrap !important;
-
+    
         background: #FFFCF6 !important;
         border: 1px solid #DED4C5 !important;
         border-radius: 9px !important;
-
+    
         color: #40372E !important;
         font-size: 0.76rem !important;
     }
-
+    
     .st-key-top_navigation [data-testid="stPageLink"] a:hover {
         background: #EEE8DA !important;
         border-color: #A97857 !important;
         color: #80583F !important;
     }
-
+    
     .st-key-top_navigation [data-testid="stPageLink"] a[aria-current="page"] {
         background: #EAEBDD !important;
         border-color: #879477 !important;
         color: #405B38 !important;
         font-weight: 700 !important;
     }
+
 
     /* Reserve space for fixed navigation */
     [data-testid="stMainBlockContainer"] {
