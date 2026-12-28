@@ -623,10 +623,6 @@ explainability_page = st.Page(
     "pages/5_Explainability.py",
     title="Explainability",
     icon="🔍")
-about_page = st.Page(
-    "pages/6_About.py",
-    title="About",
-    icon="ℹ️")
 all_pages = [
     overview_page,
     image_page,
