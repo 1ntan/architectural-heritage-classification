@@ -368,3 +368,60 @@ div[data-testid="stToolbar"] {
 
 /* Overview hero image positioning */
 .overview-hero-image {margin-top: -12px !important;}
+
+/* Responsive top navigation */
+.st-key-top_navigation {
+    width: 100%;
+    overflow: visible !important;
+    padding-top: 8px;
+    padding-bottom: 12px;
+}
+
+/* Brand and navigation layout */
+.st-key-top_navigation > div > [data-testid="stHorizontalBlock"] {
+    display: flex !important;
+    align-items: center !important;
+    flex-wrap: wrap !important;
+    gap: 12px !important;
+    overflow: visible !important;
+}
+
+/* Brand column */
+.st-key-top_navigation > div > [data-testid="stHorizontalBlock"]
+> [data-testid="column"]:first-child {
+    flex: 0 0 205px !important;
+    min-width: 205px !important;
+}
+
+/* Navigation column */
+.st-key-top_navigation > div > [data-testid="stHorizontalBlock"]
+> [data-testid="column"]:last-child {
+    flex: 1 1 850px !important;
+    min-width: 0 !important;}
+
+/* Navigation buttons */
+.st-key-top_navigation [data-testid="stPageLink"] {
+    min-width: 0 !important;
+    width: 100% !important;}
+
+.st-key-top_navigation [data-testid="stPageLink"] a {
+    min-height: 44px !important;
+    height: auto !important;
+    padding: 8px 9px !important;
+    white-space: normal !important;
+    overflow: visible !important;
+    font-size: 13px !important;
+    line-height: 1.25 !important;}
+
+/* Keep the brand logo prominent */
+.top-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 54px;
+    white-space: nowrap;}
+
+.top-brand-icon {
+    font-size: 38px !important;
+    line-height: 1 !important;
+    flex-shrink: 0;}
