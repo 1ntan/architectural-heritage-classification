@@ -152,13 +152,13 @@ def render_featured_intro():
         gap="large",
         vertical_alignment="center")
     with image_col:
-    if image_path.exists():
-        with st.container(key="overview_hero_image"):
-            st.image(
-                str(image_path),
-                width="stretch")
-    else:
-        st.warning("Featured image not found.")
+        if image_path.exists():
+            with st.container(key="overview_hero_image"):
+                st.image(
+                    str(image_path),
+                    width="stretch")
+        else:
+            st.warning("Featured image not found.")
     with content_col:
         st.markdown(
             """
