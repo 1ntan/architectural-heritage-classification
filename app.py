@@ -503,6 +503,57 @@ def render_application_features():
                 unsafe_allow_html=True
             )
 
+# =========================================================
+# TECHNOLOGY STACK
+# =========================================================
+
+def render_technology_stack():
+
+    st.markdown("## Technology Stack")
+
+    st.markdown(
+        """
+        <p class="section-description">
+            Technologies and libraries used to develop
+            the HeritageVision application.
+        </p>
+        """,
+        unsafe_allow_html=True
+    )
+
+    col1, col2 = st.columns(2, gap="large")
+
+    with col1:
+
+        st.markdown(
+            """
+            <div class="model-card">
+                <div class="model-label">PROGRAMMING & DEEP LEARNING</div>
+                <h3>Core Technologies</h3>
+                <p>
+                    Python · TensorFlow · Keras · NumPy · Pandas
+                </p>
+            </div>
+            """,
+            unsafe_allow_html=True
+        )
+
+    with col2:
+
+        st.markdown(
+            """
+            <div class="model-card">
+                <div class="model-label">APPLICATION & VISUALIZATION</div>
+                <h3>Development Tools</h3>
+                <p>
+                    Streamlit · Plotly · Matplotlib ·
+                    Scikit-learn · Pillow
+                </p>
+            </div>
+            """,
+            unsafe_allow_html=True
+        )
+
 # FOOTER
 def render_footer():
     st.markdown(
