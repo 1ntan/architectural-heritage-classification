@@ -381,3 +381,9 @@ a[aria-current="page"] {
     overflow: visible !important;}
 .st-key-top_navigation [data-testid="stHorizontalBlock"],
 .st-key-top_navigation [data-testid="column"] {overflow: visible !important;}
+
+/* Reduce spacing around dividers on Explainability page */
+[data-testid="stMainBlockContainer"] hr {
+    margin-top: 0.5rem !important;
+    margin-bottom: 0.5rem !important;
+}
