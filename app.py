@@ -1,25 +1,16 @@
-
 import os
 from pathlib import Path
-
 import pandas as pd
 import streamlit as st
 
-# =========================================================
 # PAGE CONFIGURATION
-# =========================================================
-
 st.set_page_config(
     page_title="HeritageVision | Architectural Heritage Classification",
     page_icon="🏛️",
     layout="wide",
-    initial_sidebar_state="collapsed"
-)
+    initial_sidebar_state="collapsed")
 
-# =========================================================
 # DIRECTORY CONFIGURATION
-# =========================================================
-
 BASE_DIR = Path(__file__).resolve().parent
 ASSETS_DIR = BASE_DIR / "assets"
 STYLES_DIR = ASSETS_DIR / "styles"
@@ -35,8 +26,7 @@ CLASS_NAMES = [
     "flying_buttress",
     "gargoyle",
     "stained_glass",
-    "vault"
-]
+    "vault"]
 
 CLASS_LABELS = {
     "altar": "Altar",
@@ -48,8 +38,7 @@ CLASS_LABELS = {
     "flying_buttress": "Flying Buttress",
     "gargoyle": "Gargoyle",
     "stained_glass": "Stained Glass",
-    "vault": "Vault"
-}
+    "vault": "Vault"}
 
 SAMPLE_FILES = {
     "altar": "altar.jpg",
@@ -61,34 +50,24 @@ SAMPLE_FILES = {
     "flying_buttress": "flying_buttress.jpg",
     "gargoyle": "gargoyle.jpg",
     "stained_glass": "stained_glass.jpg",
-    "vault": "vault.jpg"
-}
+    "vault": "vault.jpg"}
 
 IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp"}
 
-# =========================================================
 # LOAD CSS
-# =========================================================
-
 def load_css(file_path):
     if file_path.exists():
         with open(file_path, "r", encoding="utf-8") as file:
             st.markdown(
                 f"<style>{file.read()}</style>",
-                unsafe_allow_html=True
-            )
-
-
+                unsafe_allow_html=True)
+            
 load_css(STYLES_DIR / "main.css")
 load_css(STYLES_DIR / "components.css")
 
-# =========================================================
 # FIND DATASET DIRECTORY
-# =========================================================
-
 @st.cache_resource
 def find_dataset_root():
-
     excluded = {
         ".venv",
         ".git",
@@ -98,56 +77,37 @@ def find_dataset_root():
         "models",
         "pages",
         "utils",
-        "test"
-    }
+        "test"}
 
     for root, directories, files in os.walk(BASE_DIR):
-
         directories[:] = [
             directory
             for directory in directories
-            if directory not in excluded
-        ]
+            if directory not in excluded]
 
         current_path = Path(root)
-
         if all(
             (current_path / class_name).is_dir()
-            for class_name in CLASS_NAMES
-        ):
+            for class_name in CLASS_NAMES):
             return current_path
-
     return None
-
 
 DATASET_DIR = find_dataset_root()
 
-# =========================================================
 # DATASET STATISTICS
-# =========================================================
-
 @st.cache_data
 def get_dataset_statistics():
-
     counts = {}
-
     if DATASET_DIR is not None:
-
         for class_name in CLASS_NAMES:
-
             class_dir = DATASET_DIR / class_name
-
             image_count = sum(
                 1
                 for file in class_dir.rglob("*")
                 if file.is_file()
-                and file.suffix.lower() in IMAGE_EXTENSIONS
-            )
-
+                and file.suffix.lower() in IMAGE_EXTENSIONS)
             counts[class_name] = image_count
-
     else:
-
         # Original dataset statistics as fallback.
         counts = {
             "altar": 829,
@@ -159,19 +119,13 @@ def get_dataset_statistics():
             "flying_buttress": 407,
             "gargoyle": 1571,
             "stained_glass": 1033,
-            "vault": 1110
-        }
-
+            "vault": 1110}
     return counts
-
 
 dataset_counts = get_dataset_statistics()
 total_images = sum(dataset_counts.values())
 
-# =========================================================
 # HERO SECTION
-# =========================================================
-
 def render_hero():
     st.markdown(
         """
@@ -185,36 +139,27 @@ def render_hero():
     </p>
 </div>
         """,
-        unsafe_allow_html=True
-    )
+        unsafe_allow_html=True)
 
 def render_featured_intro():
     image_path = (
         Path(__file__).resolve().parent
         / "assets"
         / "samples"
-        / "uap.jpg"
-    )
+        / "uap.jpg" )
 
     image_col, content_col = st.columns(
         [1.1, 1.4],
         gap="large",
-        vertical_alignment="center"
-    )
-
+        vertical_alignment="center")
     with image_col:
-
         if image_path.exists():
             st.image(
                 str(image_path),
-                width="stretch"
-            )
+                width="stretch")
         else:
             st.warning("Featured image not found.")
-
-
     with content_col:
-
         st.markdown(
             """
             <div class="featured-eyebrow">
@@ -244,16 +189,11 @@ def render_featured_intro():
                 <span>Transfer Learning</span>
             </div>
             """,
-            unsafe_allow_html=True
-        )
+            unsafe_allow_html=True)
 
-# =========================================================
 # DATASET OVERVIEW
-# =========================================================
 def render_dataset_overview():
-
     st.markdown("## Dataset at a Glance")
-
     st.markdown(
         """
         <p class="section-description">
@@ -261,38 +201,26 @@ def render_dataset_overview():
             used to develop and evaluate the classification models.
         </p>
         """,
-        unsafe_allow_html=True
-    )
-
+        unsafe_allow_html=True)
     col1, col2, col3 = st.columns(3)
-
     with col1:
         st.metric(
             label="Total Images",
-            value=f"{total_images:,}"
-        )
-
+            value=f"{total_images:,}")
     with col2:
         st.metric(
             label="Classification Classes",
-            value=len(CLASS_NAMES)
-        )
-
+            value=len(CLASS_NAMES))
     with col3:
         st.metric(
             label="Input Resolution",
-            value="224 × 224"
-        )
-
+            value="224 × 224")
     if DATASET_DIR is None:
         st.warning(
             "Dataset folder was not detected automatically. "
-            "The displayed class counts use the original dataset statistics."
-        )
+            "The displayed class counts use the original dataset statistics.")
 
-# =========================================================
 # ARCHITECTURAL HERITAGE CLASSES
-# =========================================================
 def render_class_gallery():
     st.markdown("## Architectural Heritage Classes")
     st.markdown(
@@ -302,31 +230,21 @@ def render_class_gallery():
             recognized by HeritageVision.
         </p>
         """,
-        unsafe_allow_html=True
-    )
-
+        unsafe_allow_html=True)
     columns = st.columns(5, gap="medium")
 
     for index, class_name in enumerate(CLASS_NAMES):
-
         sample_path = SAMPLES_DIR / SAMPLE_FILES[class_name]
-
         with columns[index % 5]:
-
             with st.container(
                 border=True,
-                key=f"class_card_{index}"
-            ):
-
+                key=f"class_card_{index}"):
                 if sample_path.exists():
                     st.image(
                         str(sample_path),
-                        width="stretch"
-                    )
+                        width="stretch")
                 else:
-                    st.warning(
-                        f"Sample image unavailable: {SAMPLE_FILES[class_name]}"
-                    )
+                    st.warning(f"Sample image unavailable: {SAMPLE_FILES[class_name]}")
 
                 st.markdown(
                     f"""
@@ -339,13 +257,9 @@ def render_class_gallery():
                         </div>
                     </div>
                     """,
-                    unsafe_allow_html=True
-                )
+                    unsafe_allow_html=True)
 
-
-# =========================================================
 # DATASET DISTRIBUTION
-# =========================================================
 def render_dataset_distribution():
     st.markdown("## Dataset Distribution")
     st.markdown(
@@ -355,50 +269,39 @@ def render_dataset_distribution():
             heritage categories.
         </p>
         """,
-        unsafe_allow_html=True
-    )
+        unsafe_allow_html=True)
 
     distribution_df = pd.DataFrame({
         "Class": [
             CLASS_LABELS[name]
-            for name in CLASS_NAMES
-        ],
+            for name in CLASS_NAMES],
         "Number of Images": [
             dataset_counts[name]
-            for name in CLASS_NAMES
-        ]
-    })
+            for name in CLASS_NAMES]})
 
     largest_class = max(
         dataset_counts,
-        key=dataset_counts.get
-    )
+        key=dataset_counts.get)
 
     smallest_class = min(
         dataset_counts,
-        key=dataset_counts.get
-    )
+        key=dataset_counts.get)
 
     chart_col, info_col = st.columns(
         [2.2, 1],
-        gap="large"
-    )
+        gap="large")
 
     with chart_col:
-
         chart_data = distribution_df.set_index("Class")
-
         st.bar_chart(
             chart_data,
             horizontal=True,
             x_label="Number of Images",
             y_label="Architectural Class",
             color="#879477",
-            height=390
-        )
+            height=390)
 
     with info_col:
-
         st.markdown(
             """
             <div class="distribution-summary">
@@ -406,9 +309,7 @@ def render_dataset_distribution():
                     DATASET SUMMARY
                 </div>
             """,
-            unsafe_allow_html=True
-        )
-
+            unsafe_allow_html=True)
         st.markdown(
             f"""
             <div class="distribution-item">
@@ -430,12 +331,9 @@ def render_dataset_distribution():
             </div>
             </div>
             """,
-            unsafe_allow_html=True
-        )
+            unsafe_allow_html=True)
 
-# =========================================================
 # MODEL ARCHITECTURES
-# =========================================================
 def render_model_architectures():
     st.markdown("## Model Architectures")
     st.markdown(
@@ -445,13 +343,11 @@ def render_model_architectures():
             architectures through transfer learning.
         </p>
         """,
-        unsafe_allow_html=True
-    )
+        unsafe_allow_html=True)
 
     col1, col2 = st.columns(2, gap="large")
 
     with col1:
-
         st.markdown(
             """
             <div class="model-card model-efficientnet">
@@ -465,11 +361,8 @@ def render_model_architectures():
                 <div class="model-tag">Transfer Learning</div>
             </div>
             """,
-            unsafe_allow_html=True
-        )
-
+            unsafe_allow_html=True)
     with col2:
-
         st.markdown(
             """
             <div class="model-card model-resnet">
@@ -483,12 +376,9 @@ def render_model_architectures():
                 <div class="model-tag">Transfer Learning</div>
             </div>
             """,
-            unsafe_allow_html=True
-        )
+            unsafe_allow_html=True)
 
-# =========================================================
 # CLASSIFICATION WORKFLOW
-# =========================================================
 def render_workflow():
     st.markdown("## How HeritageVision Works")
     st.markdown(
@@ -498,42 +388,30 @@ def render_workflow():
             main stages.
         </p>
         """,
-        unsafe_allow_html=True
-    )
+        unsafe_allow_html=True)
 
     workflow = [
-        (
-            "01",
+        ("01",
             "Image Input",
             "Upload an architectural heritage image "
-            "through the application."
-        ),
-        (
-            "02",
+            "through the application."),
+        ("02",
             "Image Preprocessing",
             "Convert the image to RGB and resize it "
-            "to 224 × 224 pixels."
-        ),
-        (
-            "03",
+            "to 224 × 224 pixels."),
+        ("03",
             "Deep Learning Prediction",
             "Process the image using EfficientNetB0 "
-            "or ResNet50."
-        ),
-        (
-            "04",
+            "or ResNet50.",
+        ("04",
             "Classification Result",
             "Display the predicted class, confidence "
-            "score, and prediction analysis."
-        )
-    ]
+            "score, and prediction analysis.")]
 
     columns = st.columns(4, gap="medium")
 
     for index, (number, title, description) in enumerate(workflow):
-
         with columns[index]:
-
             st.markdown(
                 f"""
                 <div class="workflow-card">
@@ -542,13 +420,9 @@ def render_workflow():
                     <p>{description}</p>
                 </div>
                 """,
-                unsafe_allow_html=True
-            )
+                unsafe_allow_html=True)
 
-
-# =========================================================
 # FOOTER
-# =========================================================
 def render_footer():
     st.markdown(
         """
@@ -561,13 +435,9 @@ def render_footer():
             <span>© 2026 HeritageVision</span>
         </div>
         """,
-        unsafe_allow_html=True
-    )
+        unsafe_allow_html=True)
 
-
-# =========================================================
 # OVERVIEW PAGE
-# =========================================================
 def render_overview():
     render_hero()
     render_featured_intro()
@@ -589,53 +459,37 @@ def render_overview():
     st.divider()
 
     render_footer()
-
-# =========================================================
+    
 # MULTIPAGE NAVIGATION
-# =========================================================
 overview_page = st.Page(
     render_overview,
     title="Overview",
     icon="🏠",
-    default=True
-)
-
+    default=True)
 image_page = st.Page(
     "pages/1_Image_Classification.py",
     title="Image Classification",
-    icon="🖼️"
-)
-
+    icon="🖼️")
 batch_page = st.Page(
     "pages/2_Batch_Classification.py",
     title="Batch Classification",
-    icon="📁"
-)
-
+    icon="📁")
 camera_page = st.Page(
     "pages/3_Camera_Classification.py",
     title="Camera Classification",
-    icon="📷"
-)
-
+    icon="📷")
 evaluation_page = st.Page(
     "pages/4_Model_Evaluation.py",
     title="Model Evaluation",
-    icon="📊"
-)
-
+    icon="📊")
 explainability_page = st.Page(
     "pages/5_Explainability.py",
     title="Explainability",
-    icon="🔍"
-)
-
+    icon="🔍")
 about_page = st.Page(
     "pages/6_About.py",
     title="About",
-    icon="ℹ️"
-)
-
+    icon="ℹ️")
 all_pages = [
     overview_page,
     image_page,
@@ -643,145 +497,143 @@ all_pages = [
     camera_page,
     evaluation_page,
     explainability_page,
-    about_page
-]
-
+    about_page]
 current_page = st.navigation(
     all_pages,
-    position="hidden"
-)
+    position="hidden")
 
-# =========================================================
-# CUSTOM HEADER & TOP NAVIGATION
-# =========================================================
-st.markdown(
-    """
-    <style>
-    /* Keep native Streamlit header and toolbar visible */
-    header[data-testid="stHeader"] {
-        display: flex !important;
-        visibility: visible !important;
-        background: transparent !important;
-    }
+/* =====================================================
+   CUSTOM HEADER & TOP NAVIGATION
+   ===================================================== */
 
-    div[data-testid="stToolbar"] {
-        display: flex !important;
-        visibility: visible !important;
-    }
+/* Keep native Streamlit toolbar visible */
+header[data-testid="stHeader"] {
+    display: flex !important;
+    visibility: visible !important;
+    background: #F5F0E6 !important;
+    z-index: 100 !important;
+}
 
-    /* Brand */
-    .top-brand {
-        display: flex;
-        align-items: center;
-        gap: 9px;
-        height: 42px;
-        white-space: nowrap;
+div[data-testid="stToolbar"] {
+    display: flex !important;
+    visibility: visible !important;
+}
+
+/* Brand */
+.top-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 48px;
+    white-space: nowrap;
+}
+
+.top-brand-icon {
+    font-size: 2.5rem;
+    line-height: 1;
+}
+
+.top-brand-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+}
+
+.top-brand-text strong {
+    color: #80583F;
+    font-size: 1.05rem;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.top-brand-text small {
+    color: #766754;
+    font-size: 0.7rem;
+    line-height: 1.2;
+}
+
+/* Navigation container */
+.st-key-top_navigation {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 360px !important;
+    width: auto !important;
+    max-width: none !important;
+    box-sizing: border-box !important;
+    z-index: 90 !important;
+
+    background: #F5F0E6 !important;
+    border-bottom: 1px solid #DED4C5;
+    padding: 0.45rem 1.5rem 0.45rem 2rem !important;
+
+    overflow: visible !important;
+}
+
+.st-key-top_navigation > div {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+}
+
+.st-key-top_navigation [data-testid="stHorizontalBlock"] {
+    align-items: center !important;
+    gap: 0.55rem !important;
+}
+
+/* Navigation links */
+.st-key-top_navigation [data-testid="stPageLink"] {
+    margin: 0 !important;
+}
+
+.st-key-top_navigation [data-testid="stPageLink"] a {
+    min-height: 42px !important;
+    padding: 0.35rem 0.4rem !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    white-space: nowrap !important;
+
+    background: #FFFCF6 !important;
+    border: 1px solid #DED4C5 !important;
+    border-radius: 9px !important;
+
+    color: #40372E !important;
+    font-size: 0.76rem !important;
+}
+
+.st-key-top_navigation [data-testid="stPageLink"] a:hover {
+    background: #EEE8DA !important;
+    border-color: #A97857 !important;
+    color: #80583F !important;
+}
+
+.st-key-top_navigation [data-testid="stPageLink"] a[aria-current="page"] {
+    background: #EAEBDD !important;
+    border-color: #879477 !important;
+    color: #405B38 !important;
+    font-weight: 700 !important;
+}
+
+/* Reserve space for fixed navigation */
+[data-testid="stMainBlockContainer"] {
+    padding-top: 5.5rem !important;
+}
+
+/* Responsive */
+@media screen and (max-width: 1200px) {
+    .st-key-top_navigation {
+        right: 300px !important;
+        padding-left: 1rem !important;
+        padding-right: 1rem !important;
+        overflow-x: auto !important;
     }
 
     .top-brand-icon {
-        font-size: 1.8rem;
-        line-height: 1;
+        font-size: 2.1rem;
     }
-
-    .top-brand-text {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        gap: 2px;
-    }
-
-    .top-brand-text strong {
-        color: #80583F;
-        font-size: 0.98rem;
-        font-weight: 800;
-        line-height: 1.2;
-    }
-
-    .top-brand-text small {
-        color: #766754;
-        font-size: 0.68rem;
-        line-height: 1.2;
-    }
-
-    /* Navigation container */s
-        /* TOP NAVIGATION */
-    .st-key-top_navigation {
-        position: fixed !important;
-        top: 0 !important;
-        left: 0 !important;
-        width: calc(100vw - 360px) !important;
-        max-width: calc(100vw - 360px) !important;
-        box-sizing: border-box !important;
-        z-index: 10 !important;
-    
-        background: #F5F0E6 !important;
-        border-bottom: 1px solid #DED4C5;
-        padding: 0.45rem 1.5rem !important;
-    
-        overflow: hidden !important;
-    }
-    
-    .st-key-top_navigation > div {
-        width: 100% !important;
-        max-width: 100% !important;
-        min-width: 0 !important;
-    }
-    
-    .st-key-top_navigation [data-testid="stHorizontalBlock"] {
-        align-items: center !important;
-        gap: 0.55rem !important;
-    }
-    
-    /* Navigation links */
-    .st-key-top_navigation [data-testid="stPageLink"] {
-        margin: 0 !important;
-    }
-    
-    .st-key-top_navigation [data-testid="stPageLink"] a {
-        min-height: 42px !important;
-        padding: 0.35rem 0.55rem !important;
-        display: flex !important;
-        align-items: center !important;
-        justify-content: center !important;
-        white-space: nowrap !important;
-    
-        background: #FFFCF6 !important;
-        border: 1px solid #DED4C5 !important;
-        border-radius: 9px !important;
-    
-        color: #40372E !important;
-        font-size: 0.76rem !important;
-    }
-    
-    .st-key-top_navigation [data-testid="stPageLink"] a:hover {
-        background: #EEE8DA !important;
-        border-color: #A97857 !important;
-        color: #80583F !important;
-    }
-    
-    .st-key-top_navigation [data-testid="stPageLink"] a[aria-current="page"] {
-        background: #EAEBDD !important;
-        border-color: #879477 !important;
-        color: #405B38 !important;
-        font-weight: 700 !important;
-    }
-
-    /* Reserve space for fixed navigation */
-    [data-testid="stMainBlockContainer"] {
-        padding-top: 5.5rem !important;
-    }
-
-    /* Smaller screens */
-    @media screen and (max-width: 1200px) {
-        .st-key-top_navigation {
-            padding-right: 2rem !important;
-            overflow-x: auto !important;
-        }
-    }
-    </style>
-    """,
-    unsafe_allow_html=True
-)
+}
 
 with st.container(key="top_navigation"):
 
