@@ -261,128 +261,100 @@ hr {border-color: var(--border);}
 /* MOBILE */
 @media screen and (max-width: 600px) {
     .block-container,
+
     [data-testid="stMainBlockContainer"] {padding: 1rem 0.75rem !important;}}
 
-/* HERITAGEVISION - RESPONSIVE TOP NAVIGATION */
-/* Native Streamlit header */
-header[data-testid="stHeader"] {
-    background: #F5F0E6 !important;
-    z-index: 100 !important;}
-
-/* Navigation wrapper */
+/* HERITAGEVISION - TOP NAVIGATION */
 .st-key-top_navigation {
     position: relative !important;
     width: 100% !important;
     max-width: 100% !important;
     box-sizing: border-box !important;
-    background: #F5F0E6 !important;
-    border-bottom: 1px solid #DED4C5 !important;
-    padding: 0.45rem 1.25rem !important;
-    margin: 0 !important;
-    overflow: hidden !important;}
+    background: var(--ivory) !important;
+    border-bottom: 1px solid var(--border) !important;
+    padding: 0.35rem 0 0.65rem !important;
+    margin: 0 0 0.5rem !important;}
 
 /* Main navigation row */
 .st-key-top_navigation [data-testid="stHorizontalBlock"] {
     display: flex !important;
     flex-wrap: nowrap !important;
     align-items: center !important;
-    gap: 1rem !important;}
-
-/* Brand column */
-.st-key-top_navigation [data-testid="stHorizontalBlock"] > div:first-child {
-    flex: 0 0 190px !important;
-    min-width: 190px !important;}
-
-/* Menu column */
-.st-key-top_navigation [data-testid="stHorizontalBlock"] > div:last-child {
-    flex: 1 1 auto !important;
-    min-width: 0 !important;
-    overflow-x: auto !important;
-    overflow-y: hidden !important;}
-
-/* Navigation links row */
-.st-key-top_navigation [data-testid="stHorizontalBlock"] > div:last-child
-[data-testid="stHorizontalBlock"] {
-    display: flex !important;
-    flex-wrap: nowrap !important;
-    align-items: center !important;
-    gap: 0.5rem !important;
-    width: max-content !important;
-    min-width: max-content !important;}
-
-/* Individual navigation items */
-.st-key-top_navigation [data-testid="stPageLink"] {
-    flex: 0 0 auto !important;
-    width: auto !important;
-    min-width: max-content !important;
-    margin: 0 !important;}
-
-/* Navigation buttons */
-.st-key-top_navigation [data-testid="stPageLink"] a {
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    width: auto !important;
-    min-width: max-content !important;
-    min-height: 42px !important;
-    padding: 0.45rem 0.75rem !important;
-    white-space: nowrap !important;
-    overflow: visible !important;
-    background: #FFFCF6 !important;
-    border: 1px solid #DED4C5 !important;
-    border-radius: 9px !important;
-    color: #40372E !important;
-    font-size: 0.78rem !important;}
-
-/* Hover */
-.st-key-top_navigation [data-testid="stPageLink"] a:hover {
-    background: #EEE8DA !important;
-    border-color: #A97857 !important;
-    color: #80583F !important;}
-
-/* Active page */
-.st-key-top_navigation
-[data-testid="stPageLink"] a[aria-current="page"] {
-    background: #EAEBDD !important;
-    border-color: #879477 !important;
-    color: #405B38 !important;
-    font-weight: 700 !important;}
+    gap: 0.45rem !important;}
 
 /* Brand */
 .top-brand {
     display: flex;
     align-items: center;
-    gap: 10px;
-    height: 48px;
+    gap: 0.55rem;
+    min-height: 46px;
     white-space: nowrap;}
 .top-brand-icon {
-    font-size: 2.5rem !important;
-    line-height: 1;}
+    font-size: 2.35rem !important;
+    line-height: 1;
+    flex-shrink: 0;}
 .top-brand-text {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    gap: 3px;}
+    gap: 2px;
+    white-space: nowrap;}
 .top-brand-text strong {
     color: #80583F;
-    font-size: 1.05rem;
+    font-size: 0.95rem;
     font-weight: 800;
     line-height: 1.2;}
 .top-brand-text small {
     color: #766754;
-    font-size: 0.7rem;
+    font-size: 0.65rem;
     line-height: 1.2;}
 
-/* Main content spacing */
-[data-testid="stMainBlockContainer"] {padding-top: 1rem !important;}
+/* Navigation buttons */
+.st-key-top_navigation [data-testid="stPageLink"] {
+    width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;}
 
-/* Responsive */
-@media screen and (max-width: 900px) {
-    .st-key-top_navigation {
-        padding-left: 0.75rem !important;
-        padding-right: 0.75rem !important;}
-    .st-key-top_navigation [data-testid="stHorizontalBlock"] {gap: 0.5rem !important;}
-    .st-key-top_navigation [data-testid="stHorizontalBlock"] > div:first-child {
-        flex-basis: 155px !important;
-        min-width: 155px !important;}
-    .top-brand-icon {font-size: 2rem !important;}}
+.st-key-top_navigation [data-testid="stPageLink"] a {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    width: 100% !important;
+    min-height: 42px !important;
+    box-sizing: border-box !important;
+
+    padding: 0.4rem 0.35rem !important;
+
+    white-space: nowrap !important;
+    overflow: visible !important;
+
+    background: var(--surface) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 9px !important;
+
+    color: var(--charcoal) !important;
+    font-size: 0.72rem !important;
+    line-height: 1.2 !important;}
+
+.st-key-top_navigation [data-testid="stPageLink"] a:hover {
+    background: var(--sandstone) !important;
+    border-color: var(--terracotta) !important;
+    color: #80583F !important;}
+
+.st-key-top_navigation
+[data-testid="stPageLink"]
+a[aria-current="page"] {
+    background: var(--sage-light) !important;
+    border-color: var(--sage) !important;
+    color: #405B38 !important;
+    font-weight: 700 !important;}
+
+/* Keep the page content close to the navigation */
+[data-testid="stMainBlockContainer"] {padding-top: 0.8rem !important;}
+
+/* Smaller screens */
+@media screen and (max-width: 1100px) {
+    .st-key-top_navigation {overflow-x: auto !important;}
+    .st-key-top_navigation [data-testid="stHorizontalBlock"] {
+        min-width: 1050px !important;}}
