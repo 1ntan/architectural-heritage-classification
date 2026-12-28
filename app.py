@@ -504,11 +504,14 @@ current_page = st.navigation(
 
 # CUSTOM HEADER & TOP NAVIGATION
 with st.container(key="top_navigation"):
-    columns = st.columns(
-        [1.55, 1.05, 1.55, 1.55, 1.65, 1.55, 1.35, 0.85],
+
+    brand_col, menu_col = st.columns(
+        [1.45, 8.55],
         gap="small",
-        vertical_alignment="center")
-    with columns[0]:
+        vertical_alignment="center"
+    )
+
+    with brand_col:
         st.markdown(
             """
             <div class="top-brand">
@@ -519,22 +522,38 @@ with st.container(key="top_navigation"):
                 </div>
             </div>
             """,
-            unsafe_allow_html=True)
-    navigation_items = [
-        (overview_page, columns[1]),
-        (image_page, columns[2]),
-        (batch_page, columns[3]),
-        (camera_page, columns[4]),
-        (evaluation_page, columns[5]),
-        (explainability_page, columns[6]),
-        (about_page, columns[7]),]
-    for page, column in navigation_items:
-        with column:
-            st.page_link(
-                page,
-                label=page.title,
-                icon=page.icon,
-                width="stretch")
+            unsafe_allow_html=True
+        )
 
+    with menu_col:
+        nav_columns = st.columns(
+            [0.85, 1.35, 1.35, 1.45, 1.35, 1.15, 0.75],
+            gap="small",
+            vertical_alignment="center"
+        )
+
+        navigation_items = [
+            overview_page,
+            image_page,
+            batch_page,
+            camera_page,
+            evaluation_page,
+            explainability_page,
+            about_page
+        ]
+
+        for page, column in zip(navigation_items, nav_columns):
+            with column:
+                st.page_link(
+                    page,
+                    label=page.title,
+                    icon=page.icon,
+                    width="stretch"
+                )
+
+
+# =========================================================
 # RUN SELECTED PAGE
+# =========================================================
+
 current_page.run()
