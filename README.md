@@ -32,12 +32,7 @@
 13. [Project Structure](#-project-structure)
 14. [Technologies Used](#-technologies-used)
 15. [Future Improvements](#-future-improvements)
-16. [References](#-references)
-17. [Contributors](#-contributors)
-18. [License](#-license)
-19. [Acknowledgements](#-acknowledgements)
-20. [Contact](#-contact)
-21. [Quick Stats](#-quick-stats)
+16. [Quick Stats](#-quick-stats)
 
 ---
 
@@ -204,51 +199,10 @@ Both models were evaluated using the same test dataset containing **1,024 images
 | Weighted Recall | **96.68%** | 94.63% |
 | Weighted F1-Score | **96.69%** | 94.62% |
 
-### Accuracy Comparison
-
-```text
-EfficientNetB0  ████████████████████████████████████████████████  96.68%
-ResNet50        ███████████████████████████████████████████████   94.63%
-```
-
-### Evaluation Artifacts
-
-Detailed evaluation results are provided for both trained models, including performance metrics, classification reports, confusion matrices, training curves, and test predictions.
-
-#### EfficientNetB0
-
-**Confusion Matrix**
-
-![EfficientNetB0 Confusion Matrix](evaluation/efficientnetb0/confusion_matrix.png)
-
-**Training and Validation Curves**
-
-![EfficientNetB0 Training Curves](evaluation/efficientnetb0/training_curves.png)
-
-**Additional Evaluation Files**
-
-- `evaluation/efficientnetb0/metrics.json` — Overall evaluation metrics.
-- `evaluation/efficientnetb0/classification_report.csv` — Per-class evaluation metrics.
-- `evaluation/efficientnetb0/test_predictions.csv` — Individual test predictions.
-
-#### ResNet50
-
-**Confusion Matrix**
-
-![ResNet50 Confusion Matrix](evaluation/resnet50/confusion_matrix.png)
-
-**Training and Validation Curves**
-
-![ResNet50 Training Curves](evaluation/resnet50/training_curves.png)
-
-**Additional Evaluation Files**
-
-- `evaluation/resnet50/metrics.json` — Overall evaluation metrics.
-- `evaluation/resnet50/classification_report.csv` — Per-class evaluation metrics.
-- `evaluation/resnet50/test_predictions.csv` — Individual test predictions.
-
 ### Confusion Matrix
 
+The confusion matrices show the number of correct predictions and misclassifications for each architectural heritage category.
+
 **EfficientNetB0**
 
 ![EfficientNetB0 Confusion Matrix](evaluation/efficientnetb0/confusion_matrix.png)
@@ -257,21 +211,21 @@ Detailed evaluation results are provided for both trained models, including perf
 
 ![ResNet50 Confusion Matrix](evaluation/resnet50/confusion_matrix.png)
 
-### Training Curves
+### Training and Validation Curves
+
+The curves show how model accuracy and loss changed during training and validation.
 
 **EfficientNetB0**
 
-![EfficientNetB0 Training Curves](evaluation/efficientnetb0/training_curves.png)
+![EfficientNetB0 Training and Validation Curves](evaluation/efficientnetb0/training_curves.png)
 
 **ResNet50**
 
-![ResNet50 Training Curves](evaluation/resnet50/training_curves.png)
+![ResNet50 Training and Validation Curves](evaluation/resnet50/training_curves.png)
 
 ### Best Performing Model
 
-EfficientNetB0 achieved the best overall performance, with **96.68% accuracy** and **95.87% Macro F1-score**.
-
-It outperformed ResNet50 across the reported macro-averaged evaluation metrics and achieved the strongest overall result in this experiment.
+EfficientNetB0 achieved the best overall performance, with **96.68% accuracy** and **95.87% Macro F1-score**. It outperformed ResNet50 across the reported macro-averaged evaluation metrics.
 
 ---
 
