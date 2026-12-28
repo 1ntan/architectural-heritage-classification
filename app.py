@@ -402,7 +402,7 @@ def render_workflow():
         ("03",
             "Deep Learning Prediction",
             "Process the image using EfficientNetB0 "
-            "or ResNet50.",
+            "or ResNet50.",)
         ("04",
             "Classification Result",
             "Display the predicted class, confidence "
