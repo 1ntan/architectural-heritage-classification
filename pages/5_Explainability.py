@@ -14,13 +14,21 @@ from utils.preprocessing import preprocess_image
 # PAGE HEADER
 # =====================================================
 
-st.title("Explainable AI - Grad-CAM")
-st.caption(
-    "Visualize the image regions that influence "
-    "the model's classification predictions."
+st.markdown(
+    """
+    <div class="image-hero">
+        <div class="image-eyebrow">
+            COMPUTER VISION · EXPLAINABILITY
+        </div>
+        <h1>Explainable AI - Grad-CAM</h1>
+        <p>
+            Visualize the image regions that influence
+            the model's classification predictions.
+        </p>
+    </div>
+    """,
+    unsafe_allow_html=True
 )
-
-st.divider()
 
 
 # =====================================================
@@ -49,23 +57,14 @@ def generate_gradcam(
     model_name,
     class_index
 ):
-    """
-    Generate Grad-CAM using the nested backbone model
-    and the classification head.
-    """
-
     config = MODEL_BACKBONES[model_name]
 
-    # Get nested backbone
     backbone = model.get_layer(config["backbone"])
 
-    # Get final convolutional layer
     last_conv_layer = backbone.get_layer(
         config["last_conv"]
     )
 
-    # Build a model that returns convolutional
-    # activations and backbone feature maps.
     grad_backbone = tf.keras.Model(
         inputs=backbone.inputs,
         outputs=[
@@ -81,8 +80,6 @@ def generate_gradcam(
             training=False
         )
 
-        # Pass backbone output through the original
-        # classification head.
         pooled_features = model.get_layer(
             "global_average_pooling2d"
         )(backbone_features)
@@ -97,7 +94,6 @@ def generate_gradcam(
 
         class_score = predictions[:, class_index]
 
-    # Calculate gradients
     gradients = tape.gradient(
         class_score,
         conv_outputs
@@ -108,25 +104,20 @@ def generate_gradcam(
             "Unable to calculate gradients for Grad-CAM."
         )
 
-    # Global average pooling of gradients
     pooled_gradients = tf.reduce_mean(
         gradients,
         axis=(0, 1, 2)
     )
 
-    # Remove batch dimension
     conv_outputs = conv_outputs[0]
 
-    # Weighted combination of feature maps
     heatmap = tf.reduce_sum(
         conv_outputs * pooled_gradients,
         axis=-1
     )
 
-    # ReLU
     heatmap = tf.maximum(heatmap, 0)
 
-    # Normalize heatmap
     max_value = tf.reduce_max(heatmap)
 
     heatmap = tf.where(
@@ -147,10 +138,6 @@ def create_gradcam_overlay(
     heatmap,
     alpha=0.4
 ):
-    """
-    Overlay Grad-CAM heatmap on original image.
-    """
-
     heatmap_image = Image.fromarray(
         np.uint8(heatmap * 255)
     )
@@ -192,6 +179,8 @@ def create_gradcam_overlay(
 # CLASSIFICATION SETTINGS
 # =====================================================
 
+st.divider()
+
 st.subheader("Classification Settings")
 
 col1, col2 = st.columns([3, 1])
@@ -221,8 +210,9 @@ st.divider()
 st.subheader("Upload Image")
 
 uploaded_file = st.file_uploader(
-    "Upload an architectural heritage image",
-    type=["jpg", "jpeg", "png"]
+    "Choose an architectural heritage image",
+    type=["jpg", "jpeg", "png"],
+    help="Upload an image in JPG or PNG format."
 )
 
 
@@ -254,17 +244,14 @@ if uploaded_file is not None:
                 "Generating Grad-CAM visualization..."
             ):
 
-                # Load model and class names
                 model = load_model(selected_model)
                 class_names = load_class_names()
 
-                # Preprocess image
                 image_array = preprocess_image(
                     original_image,
                     selected_model
                 )
 
-                # Predict using the complete model
                 predictions = model.predict(
                     image_array,
                     verbose=0
@@ -282,7 +269,6 @@ if uploaded_file is not None:
                     predictions[predicted_index]
                 )
 
-                # Generate Grad-CAM
                 heatmap = generate_gradcam(
                     image_array=image_array,
                     model=model,
@@ -290,7 +276,6 @@ if uploaded_file is not None:
                     class_index=predicted_index
                 )
 
-                # Create overlay
                 overlay = create_gradcam_overlay(
                     original_image,
                     heatmap,
