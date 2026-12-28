@@ -685,6 +685,7 @@ current_page = st.navigation(
     position="hidden"
 )
 
+
 # =========================================================
 # CUSTOM HEADER & TOP NAVIGATION
 # =========================================================
@@ -692,19 +693,16 @@ current_page = st.navigation(
 st.markdown(
     """
     <style>
-    /* Remove default Streamlit header and Deploy toolbar */
+    /* Keep native Streamlit header and toolbar visible */
     header[data-testid="stHeader"] {
-        display: none !important;
-        height: 0 !important;
+        display: flex !important;
+        visibility: visible !important;
+        background: transparent !important;
     }
 
     div[data-testid="stToolbar"] {
-        display: none !important;
-    }
-
-    /* Reduce top whitespace */
-    .stAppViewBlockContainer {
-        padding-top: 0.65rem !important;
+        display: flex !important;
+        visibility: visible !important;
     }
 
     /* Brand */
@@ -741,99 +739,120 @@ st.markdown(
         line-height: 1.2;
     }
 
-    /* Navigation buttons */
-    div[data-testid="stPageLink"] {
+    /* Navigation container */
+    .st-key-top_navigation {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        z-index: 999990 !important;
+
+        background: #F5F0E6 !important;
+        border-bottom: 1px solid #DED4C5;
+        padding: 0.65rem 2.6rem 0.65rem 2.6rem !important;
+        padding-right: 340px !important;
+    }
+
+    /* Navigation links */
+    .st-key-top_navigation [data-testid="stPageLink"] {
         margin: 0 !important;
     }
 
-    div[data-testid="stPageLink"] a {
+    .st-key-top_navigation [data-testid="stPageLink"] a {
         min-height: 42px !important;
-        padding: 0.35rem 0.45rem !important;
+        padding: 0.35rem 0.4rem !important;
         display: flex !important;
         align-items: center !important;
         justify-content: center !important;
         white-space: nowrap !important;
+
         background: #FFFCF6 !important;
         border: 1px solid #DED4C5 !important;
         border-radius: 9px !important;
+
         color: #40372E !important;
-        font-size: 0.82rem !important;
-        transition: all 0.2s ease;
+        font-size: 0.76rem !important;
     }
 
-    div[data-testid="stPageLink"] a:hover {
+    .st-key-top_navigation [data-testid="stPageLink"] a:hover {
         background: #EEE8DA !important;
         border-color: #A97857 !important;
         color: #80583F !important;
     }
 
-    div[data-testid="stPageLink"] a[aria-current="page"] {
+    .st-key-top_navigation [data-testid="stPageLink"] a[aria-current="page"] {
         background: #EAEBDD !important;
         border-color: #879477 !important;
         color: #405B38 !important;
         font-weight: 700 !important;
     }
 
-    .top-nav-divider {
-        border-bottom: 1px solid #DED4C5;
-        margin-top: 0.55rem;
-        margin-bottom: 1.1rem;
+    /* Reserve space for fixed navigation */
+    [data-testid="stMainBlockContainer"] {
+        padding-top: 5.5rem !important;
+    }
+
+    /* Smaller screens */
+    @media screen and (max-width: 1200px) {
+        .st-key-top_navigation {
+            padding-right: 2rem !important;
+            overflow-x: auto !important;
+        }
     }
     </style>
     """,
     unsafe_allow_html=True
 )
 
-brand_col, menu_col = st.columns(
-    [1.15, 6.85],
-    gap="small",
-    vertical_alignment="center"
-)
+with st.container(key="top_navigation"):
 
-with brand_col:
-    st.markdown(
-        """
-        <div class="top-brand">
-            <span class="top-brand-icon">🏛️</span>
-            <div class="top-brand-text">
-                <strong>HeritageVision</strong>
-                <small>Architectural Heritage</small>
+    brand_col, menu_col = st.columns(
+        [1.15, 6.85],
+        gap="small",
+        vertical_alignment="center"
+    )
+
+    with brand_col:
+        st.markdown(
+            """
+            <div class="top-brand">
+                <span class="top-brand-icon">🏛️</span>
+                <div class="top-brand-text">
+                    <strong>HeritageVision</strong>
+                    <small>Architectural Heritage</small>
+                </div>
             </div>
-        </div>
-        """,
-        unsafe_allow_html=True
-    )
+            """,
+            unsafe_allow_html=True
+        )
 
-with menu_col:
+    with menu_col:
 
-    menu_columns = st.columns(
-        [0.85, 1.5, 1.5, 1.55, 1.45, 1.25, 0.85],
-        gap="small"
-    )
+        menu_columns = st.columns(
+            [0.85, 1.5, 1.5, 1.55, 1.45, 1.25, 0.85],
+            gap="small"
+        )
 
-    navigation_items = [
-        (overview_page, menu_columns[0]),
-        (image_page, menu_columns[1]),
-        (batch_page, menu_columns[2]),
-        (camera_page, menu_columns[3]),
-        (evaluation_page, menu_columns[4]),
-        (explainability_page, menu_columns[5]),
-        (about_page, menu_columns[6])
-    ]
+        navigation_items = [
+            (overview_page, menu_columns[0]),
+            (image_page, menu_columns[1]),
+            (batch_page, menu_columns[2]),
+            (camera_page, menu_columns[3]),
+            (evaluation_page, menu_columns[4]),
+            (explainability_page, menu_columns[5]),
+            (about_page, menu_columns[6])
+        ]
 
-    for page, column in navigation_items:
-        with column:
-            st.page_link(
-                page,
-                label=page.title,
-                icon=page.icon,
-                width="stretch"
-            )
+        for page, column in navigation_items:
+            with column:
+                st.page_link(
+                    page,
+                    label=page.title,
+                    icon=page.icon,
+                    width="stretch"
+                )
 
-st.markdown(
-    '<div class="top-nav-divider"></div>',
-    unsafe_allow_html=True
-)
+
 
 # =========================================================
 # RUN SELECTED PAGE
