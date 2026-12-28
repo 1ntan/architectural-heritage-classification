@@ -1,0 +1,72 @@
+{
+    "model_name": "ResNet50",
+    "feature_layer": "global_average_pooling2d",
+    "distance_metric": "cosine_distance",
+    "threshold_percentile": 99,
+    "thresholds": {
+        "altar": 0.24495676159858704,
+        "apse": 0.2953927516937256,
+        "bell_tower": 0.37548136711120605,
+        "column": 0.3497321307659149,
+        "dome(inner)": 0.26883190870285034,
+        "dome(outer)": 0.25315216183662415,
+        "flying_buttress": 0.465462863445282,
+        "gargoyle": 0.32172054052352905,
+        "stained_glass": 0.2413482367992401,
+        "vault": 0.3579251766204834
+    },
+    "counts": {
+        "altar": {
+            "train": 663,
+            "validation": 83
+        },
+        "apse": {
+            "train": 406,
+            "validation": 51
+        },
+        "bell_tower": {
+            "train": 847,
+            "validation": 106
+        },
+        "column": {
+            "train": 1535,
+            "validation": 192
+        },
+        "dome(inner)": {
+            "train": 493,
+            "validation": 61
+        },
+        "dome(outer)": {
+            "train": 942,
+            "validation": 117
+        },
+        "flying_buttress": {
+            "train": 324,
+            "validation": 41
+        },
+        "gargoyle": {
+            "train": 1257,
+            "validation": 157
+        },
+        "stained_glass": {
+            "train": 826,
+            "validation": 103
+        },
+        "vault": {
+            "train": 888,
+            "validation": 111
+        }
+    },
+    "class_names": [
+        "altar",
+        "apse",
+        "bell_tower",
+        "column",
+        "dome(inner)",
+        "dome(outer)",
+        "flying_buttress",
+        "gargoyle",
+        "stained_glass",
+        "vault"
+    ]
+}

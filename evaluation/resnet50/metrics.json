@@ -1,0 +1,13 @@
+{
+    "model": "ResNet50",
+    "test_samples": 1024,
+    "accuracy": 0.9462890625,
+    "precision_macro": 0.9345353174679433,
+    "recall_macro": 0.9442033254646587,
+    "f1_macro": 0.9382195733793207,
+    "precision_weighted": 0.9479171188627817,
+    "recall_weighted": 0.9462890625,
+    "f1_weighted": 0.9461992149276155,
+    "inference_seconds_total": 148.86494073999984,
+    "inference_ms_per_image": 145.3759186914061
+}

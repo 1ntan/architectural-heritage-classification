@@ -1,0 +1,42 @@
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Virtual environment
+.venv/
+venv/
+env/
+.pdm-python
+
+# Dataset lokal
+architecturalheritageelementsdataset128creativecommons/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Development files
+.agents/
+.vscode/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Temporary files
+*.log
+.DS_Store
+Thumbs.db
+
+@"
+
+# Local testing scripts
+inspect_layers.py
+test_gradcam_layers.py
+test_models.py
+test_prediction.py
