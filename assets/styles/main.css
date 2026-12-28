@@ -290,7 +290,9 @@ hr {border-color: var(--border);}
     display: flex;
     align-items: center;
     gap: 0.55rem;
-    min-height: 46px;
+    min-height: 58px;
+    padding-bottom: 8px;
+    box-sizing: content-box;
     white-space: nowrap;}
 .top-brand-icon {
     font-size: 2.35rem !important;
