@@ -263,165 +263,158 @@ hr {border-color: var(--border);}
     .block-container,
     [data-testid="stMainBlockContainer"] {padding: 1rem 0.75rem !important;}}
 
-/* HERITAGEVISION - CUSTOM HEADER & TOP NAVIGATION*/
+/* HERITAGEVISION - CUSTOM TOP NAVIGATION */
 /* Keep native Streamlit toolbar visible */
 header[data-testid="stHeader"] {
-    display: flex !important;
-    visibility: visible !important;
     background: #F5F0E6 !important;
     z-index: 100 !important;}
+div[data-testid="stToolbar"] {visibility: visible !important;}
 
-div[data-testid="stToolbar"] {
-    display: flex !important;
-    visibility: visible !important;}
-
-/* Brand */
-.top-brand {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    height: 52px;
-    white-space: nowrap;}
-.top-brand-icon {
-    font-size: 3.2rem !important;
-    line-height: 1;}
-.top-brand-text {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 3px;}
-.top-brand-text strong {
-    color: #80583F;
-    font-size: 1.1rem;
-    font-weight: 800;
-    line-height: 1.2;}
-.top-brand-text small {
-    color: #766754;
-    font-size: 0.72rem;
-    line-height: 1.2;}
-
-/* Navigation container */
+/* Navigation wrapper */
 .st-key-top_navigation {
     position: fixed !important;
-    top: 8px !important;
+    top: 0 !important;
     left: 0 !important;
-    width: calc(100vw - 360px) !important;
-    max-width: calc(100vw - 360px) !important;
+    right: 350px !important;
+    width: auto !important;
+    max-width: none !important;
     box-sizing: border-box !important;
-    z-index: 1000 !important;
+    z-index: 999 !important;
 
     background: #F5F0E6 !important;
     border-bottom: 1px solid #DED4C5 !important;
-    padding: 0.55rem 1.5rem 0.85rem 2.6rem !important;
+
+    padding: 8px 18px 10px 32px !important;
     overflow: visible !important;}
+
+/* Navigation inner layout */
 .st-key-top_navigation > div {
     width: 100% !important;
     max-width: 100% !important;
     min-width: 0 !important;}
 .st-key-top_navigation [data-testid="stHorizontalBlock"] {
+    display: flex !important;
+    flex-wrap: nowrap !important;
     align-items: center !important;
-    gap: 0.5rem !important;}
+    gap: 8px !important;
+    overflow: visible !important;}
+
+/* Brand */
+.top-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 52px;
+    white-space: nowrap;}
+.top-brand-icon {
+    font-size: 2.8rem !important;
+    line-height: 1 !important;
+    flex-shrink: 0;}
+.top-brand-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+    white-space: nowrap;}
+.top-brand-text strong {
+    color: #80583F;
+    font-size: 1rem;
+    font-weight: 800;
+    line-height: 1.2;}
+.top-brand-text small {
+    color: #766754;
+    font-size: 0.68rem;
+    line-height: 1.2;}
+
+/* Brand column */
+.st-key-top_navigation
+> div
+> [data-testid="stHorizontalBlock"]
+> [data-testid="column"]:first-child {
+    flex: 0 0 185px !important;
+    min-width: 185px !important;}
+
+/* Navigation column */
+.st-key-top_navigation
+> div
+> [data-testid="stHorizontalBlock"]
+> [data-testid="column"]:last-child {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;}
+
+/* Navigation links */
 .st-key-top_navigation [data-testid="stPageLink"] {
     min-width: 0 !important;
+    width: 100% !important;
     margin: 0 !important;}
 .st-key-top_navigation [data-testid="stPageLink"] a {
-    min-height: 42px !important;
-    padding: 0.35rem 0.45rem !important;
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
+
+    width: 100% !important;
+    min-height: 42px !important;
+    height: auto !important;
+    box-sizing: border-box !important;
+
+    padding: 8px 7px !important;
+
     white-space: nowrap !important;
     overflow: visible !important;
+
     background: #FFFCF6 !important;
     border: 1px solid #DED4C5 !important;
     border-radius: 9px !important;
+
     color: #40372E !important;
-    font-size: 0.76rem !important;}
+    font-size: 0.72rem !important;
+    line-height: 1.2 !important;}
 
 .st-key-top_navigation [data-testid="stPageLink"] a:hover {
     background: #EEE8DA !important;
     border-color: #A97857 !important;
     color: #80583F !important;}
 
-.st-key-top_navigation [data-testid="stPageLink"] a[aria-current="page"] {
+.st-key-top_navigation
+[data-testid="stPageLink"]
+a[aria-current="page"] {
     background: #EAEBDD !important;
     border-color: #879477 !important;
     color: #405B38 !important;
     font-weight: 700 !important;}
 
-/* Keep navigation items vertically centered */
-.st-key-top_navigation [data-testid="stPageLink"] {
-    margin-top: 0 !important;
-    margin-bottom: 0 !important;}
+/* Main content spacing below fixed navigation */
+[data-testid="stMainBlockContainer"] {padding-top: 5.2rem !important;}
 
-/* Reserve space for fixed navigation */
-[data-testid="stMainBlockContainer"] {padding-top: 1.5rem !important;}
-
-/* Responsive */
-@media screen and (max-width: 1200px) {
-    .st-key-top_navigation {
-        right: 300px !important;
-        padding-left: 1rem !important;
-        padding-right: 1rem !important;
-        overflow-x: auto !important;}
-    .top-brand-icon {font-size: 2.1rem;}}
-
-/* Overview hero image positioning */
+/* Overview hero image */
 .overview-hero-image {margin-top: -12px !important;}
 
-/* Responsive top navigation */
-.st-key-top_navigation {
-    width: 100%;
-    overflow: visible !important;
-    padding-top: 8px;
-    padding-bottom: 12px;
-}
+/* Tablet */
+@media screen and (max-width: 1200px) {
+    .st-key-top_navigation {
+        right: 280px !important;
+        padding-left: 16px !important;
+        padding-right: 12px !important;}
+    .top-brand-icon { font-size: 2.2rem !important;}
+    .st-key-top_navigation
+    > div
+    > [data-testid="stHorizontalBlock"]
+    > [data-testid="column"]:first-child {
+        flex-basis: 155px !important;
+        min-width: 155px !important;}
+    .st-key-top_navigation [data-testid="stPageLink"] a {
+        font-size: 0.65rem !important;
+        padding: 7px 4px !important;}}
 
-/* Brand and navigation layout */
-.st-key-top_navigation > div > [data-testid="stHorizontalBlock"] {
-    display: flex !important;
-    align-items: center !important;
-    flex-wrap: wrap !important;
-    gap: 12px !important;
-    overflow: visible !important;
-}
-
-/* Brand column */
-.st-key-top_navigation > div > [data-testid="stHorizontalBlock"]
-> [data-testid="column"]:first-child {
-    flex: 0 0 205px !important;
-    min-width: 205px !important;
-}
-
-/* Navigation column */
-.st-key-top_navigation > div > [data-testid="stHorizontalBlock"]
-> [data-testid="column"]:last-child {
-    flex: 1 1 850px !important;
-    min-width: 0 !important;}
-
-/* Navigation buttons */
-.st-key-top_navigation [data-testid="stPageLink"] {
-    min-width: 0 !important;
-    width: 100% !important;}
-
-.st-key-top_navigation [data-testid="stPageLink"] a {
-    min-height: 44px !important;
-    height: auto !important;
-    padding: 8px 9px !important;
-    white-space: normal !important;
-    overflow: visible !important;
-    font-size: 13px !important;
-    line-height: 1.25 !important;}
-
-/* Keep the brand logo prominent */
-.top-brand {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    min-height: 54px;
-    white-space: nowrap;}
-
-.top-brand-icon {
-    font-size: 38px !important;
-    line-height: 1 !important;
-    flex-shrink: 0;}
+/* Mobile */
+@media screen and (max-width: 800px) {
+    .st-key-top_navigation {
+        position: relative !important;
+        top: auto !important;
+        left: auto !important;
+        right: auto !important;
+        width: 100% !important;
+        max-width: 100% !important;}
+    .st-key-top_navigation
+    [data-testid="stHorizontalBlock"] {lex-wrap: wrap !important;}
+    [data-testid="stMainBlockContainer"] {padding-top: 1.5rem !important;}}
