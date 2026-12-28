@@ -172,7 +172,6 @@ total_images = sum(dataset_counts.values())
 # HERO SECTION
 # =========================================================
 
-
 def render_hero():
     st.markdown(
         """
@@ -189,9 +188,7 @@ def render_hero():
         unsafe_allow_html=True
     )
 
-
 def render_featured_intro():
-
     image_path = (
         Path(__file__).resolve().parent
         / "assets"
@@ -253,7 +250,6 @@ def render_featured_intro():
 # =========================================================
 # DATASET OVERVIEW
 # =========================================================
-
 def render_dataset_overview():
 
     st.markdown("## Dataset at a Glance")
@@ -294,15 +290,11 @@ def render_dataset_overview():
             "The displayed class counts use the original dataset statistics."
         )
 
-
 # =========================================================
 # ARCHITECTURAL HERITAGE CLASSES
 # =========================================================
-
 def render_class_gallery():
-
     st.markdown("## Architectural Heritage Classes")
-
     st.markdown(
         """
         <p class="section-description">
@@ -354,12 +346,8 @@ def render_class_gallery():
 # =========================================================
 # DATASET DISTRIBUTION
 # =========================================================
-
-
 def render_dataset_distribution():
-
     st.markdown("## Dataset Distribution")
-
     st.markdown(
         """
         <p class="section-description">
@@ -445,15 +433,11 @@ def render_dataset_distribution():
             unsafe_allow_html=True
         )
 
-
 # =========================================================
 # MODEL ARCHITECTURES
 # =========================================================
-
 def render_model_architectures():
-
     st.markdown("## Model Architectures")
-
     st.markdown(
         """
         <p class="section-description">
@@ -502,15 +486,11 @@ def render_model_architectures():
             unsafe_allow_html=True
         )
 
-
 # =========================================================
 # CLASSIFICATION WORKFLOW
 # =========================================================
-
 def render_workflow():
-
     st.markdown("## How HeritageVision Works")
-
     st.markdown(
         """
         <p class="section-description">
@@ -569,9 +549,7 @@ def render_workflow():
 # =========================================================
 # FOOTER
 # =========================================================
-
 def render_footer():
-
     st.markdown(
         """
         <div class="overview-footer">
@@ -590,43 +568,31 @@ def render_footer():
 # =========================================================
 # OVERVIEW PAGE
 # =========================================================
-
-
 def render_overview():
-
     render_hero()
-
     render_featured_intro()
-
     st.divider()
 
     render_dataset_overview()
-
     st.divider()
 
     render_class_gallery()
-
     st.divider()
 
     render_dataset_distribution()
-
     st.divider()
 
     render_model_architectures()
-
     st.divider()
 
     render_workflow()
-
     st.divider()
 
     render_footer()
 
-
 # =========================================================
 # MULTIPAGE NAVIGATION
 # =========================================================
-
 overview_page = st.Page(
     render_overview,
     title="Overview",
@@ -685,11 +651,9 @@ current_page = st.navigation(
     position="hidden"
 )
 
-
 # =========================================================
 # CUSTOM HEADER & TOP NAVIGATION
 # =========================================================
-
 st.markdown(
     """
     <style>
@@ -740,6 +704,7 @@ st.markdown(
     }
 
     /* Navigation container */s
+        /* TOP NAVIGATION */
     .st-key-top_navigation {
         position: fixed !important;
         top: 0 !important;
@@ -751,7 +716,7 @@ st.markdown(
     
         background: #F5F0E6 !important;
         border-bottom: 1px solid #DED4C5;
-        padding: 0.65rem 1.5rem 0.65rem 2.6rem !important;
+        padding: 0.45rem 1.5rem !important;
     
         overflow: hidden !important;
     }
@@ -763,14 +728,8 @@ st.markdown(
     }
     
     .st-key-top_navigation [data-testid="stHorizontalBlock"] {
-        width: 100% !important;
-        min-width: 0 !important;
-        flex-wrap: nowrap !important;
-        gap: 0.45rem !important;
-    }
-    
-    .st-key-top_navigation [data-testid="column"] {
-        min-width: 0 !important;
+        align-items: center !important;
+        gap: 0.55rem !important;
     }
     
     /* Navigation links */
@@ -778,10 +737,9 @@ st.markdown(
         margin: 0 !important;
     }
     
-    /* Link styling */
     .st-key-top_navigation [data-testid="stPageLink"] a {
         min-height: 42px !important;
-        padding: 0.35rem 0.4rem !important;
+        padding: 0.35rem 0.55rem !important;
         display: flex !important;
         align-items: center !important;
         justify-content: center !important;
@@ -807,7 +765,6 @@ st.markdown(
         color: #405B38 !important;
         font-weight: 700 !important;
     }
-
 
     /* Reserve space for fixed navigation */
     [data-testid="stMainBlockContainer"] {
@@ -873,11 +830,7 @@ with st.container(key="top_navigation"):
                     icon=page.icon,
                     width="stretch"
                 )
-
-
-
 # =========================================================
 # RUN SELECTED PAGE
 # =========================================================
-
 current_page.run()
