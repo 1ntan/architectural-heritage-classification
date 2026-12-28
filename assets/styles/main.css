@@ -295,7 +295,7 @@ hr {border-color: var(--border);}
     box-sizing: content-box;
     white-space: nowrap;}
 .top-brand-icon {
-    font-size: 2.35rem !important;
+    font-size: 2.7rem !important;
     line-height: 1;
     flex-shrink: 0;}
 .top-brand-text {
@@ -306,13 +306,13 @@ hr {border-color: var(--border);}
     white-space: nowrap;}
 .top-brand-text strong {
     color: #80583F;
-    font-size: 0.95rem;
+    font-size: 1.08rem;
     font-weight: 800;
-    line-height: 1.2;}
-.top-brand-text small {
+    line-height: 1.25;}
+.top-brand-text small {S
     color: #766754;
-    font-size: 0.65rem;
-    line-height: 1.2;}
+    font-size: 0.72rem;
+    line-height: 1.25;}
 
 /* HERITAGEVISION — RESPONSIVE TOP NAVIGATION */
 .st-key-top_navigation {
