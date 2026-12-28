@@ -381,3 +381,16 @@ a[aria-current="page"] {
     .st-key-top_navigation {overflow-x: auto !important;}
     .st-key-top_navigation [data-testid="stHorizontalBlock"] {
         min-width: 1050px !important;}}
+
+/* Fix: prevent top navigation from being clipped */
+.st-key-top_navigation {
+    margin-top: 0.5rem !important;
+    padding-top: 0.25rem !important;
+    padding-bottom: 0.5rem !important;
+    overflow: visible !important;
+}
+
+.st-key-top_navigation [data-testid="stHorizontalBlock"],
+.st-key-top_navigation [data-testid="column"] {
+    overflow: visible !important;
+}
