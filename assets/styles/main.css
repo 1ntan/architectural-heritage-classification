@@ -278,10 +278,10 @@ hr {border-color: var(--border);}
 /* Main navigation row */
 .st-key-top_navigation [data-testid="stHorizontalBlock"] {
     display: flex !important;
-    flex-wrap: nowrap !important;
+    flex-wrap: wrap !important;
     align-items: center !important;
-    gap: 0.45rem !important;}
-
+    gap: 0.45rem !important;
+}
 /* Brand */
 .top-brand {
     display: flex;
@@ -309,22 +309,16 @@ hr {border-color: var(--border);}
     font-size: 0.65rem;
     line-height: 1.2;}
 
-/* =========================================
-   HERITAGEVISION — RESPONSIVE TOP NAVIGATION
-   ========================================= */
-
+/* HERITAGEVISION — RESPONSIVE TOP NAVIGATION */
 .st-key-top_navigation {
     width: 100%;
-    max-width: 100%;
-}
+    max-width: 100%;}
 
 /* Navigation button */
 .st-key-top_navigation [data-testid="stPageLink"] {
     width: 100% !important;
     min-width: 0 !important;
-    margin: 0 !important;
-}
-
+    margin: 0 !important;}
 .st-key-top_navigation [data-testid="stPageLink"] a {
     display: flex !important;
     align-items: center !important;
@@ -345,52 +339,34 @@ hr {border-color: var(--border);}
 
     color: var(--charcoal) !important;
     font-size: 0.72rem !important;
-    line-height: 1.2 !important;
-}
-
+    line-height: 1.2 !important;}
 .st-key-top_navigation [data-testid="stPageLink"] a:hover {
     background: var(--sandstone) !important;
     border-color: var(--terracotta) !important;
-    color: #80583F !important;
-}
-
+    color: #80583F !important;}
 .st-key-top_navigation
 [data-testid="stPageLink"]
 a[aria-current="page"] {
     background: var(--sage-light) !important;
     border-color: var(--sage) !important;
     color: #405B38 !important;
-    font-weight: 700 !important;
-}
+    font-weight: 700 !important;}
 
 /* Content spacing */
-[data-testid="stMainBlockContainer"] {
-    padding-top: 0.8rem !important;
-}
+[data-testid="stMainBlockContainer"] {padding-top: 0.8rem !important;}
 
 /* Prevent horizontal overflow */
 .st-key-top_navigation,
 .st-key-top_navigation [data-testid="stHorizontalBlock"],
 .st-key-top_navigation [data-testid="column"] {
     min-width: 0 !important;
-    max-width: 100% !important;
-}
-
-/* Smaller screens */
-@media screen and (max-width: 1100px) {
-    .st-key-top_navigation {overflow-x: auto !important;}
-    .st-key-top_navigation [data-testid="stHorizontalBlock"] {
-        min-width: 1050px !important;}}
+    max-width: 100% !important;}
 
 /* Fix: prevent top navigation from being clipped */
 .st-key-top_navigation {
     margin-top: 0.5rem !important;
     padding-top: 0.25rem !important;
     padding-bottom: 0.5rem !important;
-    overflow: visible !important;
-}
-
+    overflow: visible !important;}
 .st-key-top_navigation [data-testid="stHorizontalBlock"],
-.st-key-top_navigation [data-testid="column"] {
-    overflow: visible !important;
-}
+.st-key-top_navigation [data-testid="column"] {overflow: visible !important;}
