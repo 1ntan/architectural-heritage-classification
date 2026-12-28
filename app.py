@@ -590,6 +590,11 @@ def render_overview():
     render_workflow()
     st.divider()
 
+    render_application_features()
+    st.divider()
+
+    render_technology_stack()
+    st.divider()
     render_footer()
     
 # MULTIPAGE NAVIGATION
