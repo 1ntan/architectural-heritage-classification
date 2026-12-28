@@ -289,29 +289,33 @@ hr {border-color: var(--border);}
 .top-brand {
     display: flex;
     align-items: center;
-    gap: 0.55rem;
+    gap: 0.65rem;
     min-height: 58px;
     padding-bottom: 8px;
     box-sizing: content-box;
     white-space: nowrap;}
+
 .top-brand-icon {
-    font-size: 2.7rem !important;
+    font-size: 3rem !important;
     line-height: 1;
     flex-shrink: 0;}
+
 .top-brand-text {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    gap: 2px;
+    gap: 3px;
     white-space: nowrap;}
+
 .top-brand-text strong {
     color: #80583F;
-    font-size: 1.08rem;
+    font-size: 1.15rem;
     font-weight: 800;
     line-height: 1.25;}
-.top-brand-text small {S
+
+.top-brand-text small {
     color: #766754;
-    font-size: 0.72rem;
+    font-size: 0.76rem;
     line-height: 1.25;}
 
 /* HERITAGEVISION — RESPONSIVE TOP NAVIGATION */
