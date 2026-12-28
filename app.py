@@ -502,12 +502,13 @@ current_page = st.navigation(
     all_pages,
     position="hidden")
 
+# CUSTOM HEADER & TOP NAVIGATION
 with st.container(key="top_navigation"):
-    brand_col, menu_col = st.columns(
-        [1.35, 6.65],
+    columns = t.columns(
+        [1.55, 1.05, 1.55, 1.55, 1.65, 1.55, 1.35, 0.85],
         gap="small",
         vertical_alignment="center")
-    with brand_col:
+    with columns[0]:
         st.markdown(
             """
             <div class="top-brand">
@@ -519,21 +520,21 @@ with st.container(key="top_navigation"):
             </div>
             """,
             unsafe_allow_html=True)
-    with menu_col:
-        navigation_items = [
-            overview_page,
-            image_page,
-            batch_page,
-            camera_page,
-            evaluation_page,
-            explainability_page,
-            about_page]
-        for page in navigation_items:
+    navigation_items = [
+        (overview_page, columns[1]),
+        (image_page, columns[2]),
+        (batch_page, columns[3]),
+        (camera_page, columns[4]),
+        (evaluation_page, columns[5]),
+        (explainability_page, columns[6]),
+        (about_page, columns[7]),]
+    for page, column in navigation_items:
+        with column:
             st.page_link(
                 page,
                 label=page.title,
                 icon=page.icon,
-                width="content")
+                width="stretch")
 
 # RUN SELECTED PAGE
 current_page.run()
