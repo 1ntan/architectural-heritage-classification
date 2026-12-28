@@ -695,3 +695,46 @@ hr {
         padding: 0.3rem 0.25rem !important;
     }
 }
+
+/* =========================================
+   HERITAGEVISION — TOP NAVIGATION FINAL
+   ========================================= */
+
+[data-testid="stHorizontalBlock"]:has(.top-brand) {
+    align-items: center;
+    gap: 0.5rem !important;
+}
+
+[data-testid="stHorizontalBlock"]:has(.top-brand)
+> [data-testid="column"]:last-child {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+[data-testid="stHorizontalBlock"]:has(.top-brand)
+> [data-testid="column"]:last-child
+> div {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: nowrap;
+    gap: 0.4rem;
+}
+
+[data-testid="stHorizontalBlock"]:has(.top-brand)
+> [data-testid="column"]:last-child
+.stPageLink {
+    width: auto !important;
+    flex: 0 0 auto !important;
+}
+
+[data-testid="stHorizontalBlock"]:has(.top-brand)
+> [data-testid="column"]:last-child
+.stPageLink a {
+    width: auto !important;
+    min-height: 2.35rem;
+    padding: 0.45rem 0.7rem !important;
+    white-space: nowrap !important;
+    font-size: 0.78rem !important;
+}
