@@ -303,16 +303,16 @@ div[data-testid="stToolbar"] {
 /* Navigation container */
 .st-key-top_navigation {
     position: fixed !important;
-    top: 12px !important;
+    top: 0 !important;
     left: 0 !important;
     width: calc(100vw - 360px) !important;
     max-width: calc(100vw - 360px) !important;
     box-sizing: border-box !important;
-    z-index: 10 !important;
+    z-index: 1000 !important;
 
     background: #F5F0E6 !important;
     border-bottom: 1px solid #DED4C5;
-    padding: 0.65rem 1.5rem 0.8rem 2.6rem !important;
+    padding: 0.65rem 1.5rem 0.65rem 2.6rem !important;
 
     overflow: visible !important;}
 
@@ -356,9 +356,6 @@ div[data-testid="stToolbar"] {
     border-color: #879477 !important;
     color: #405B38 !important;
     font-weight: 700 !important;}
-
-/* Adjust top navigation spacing */
-.st-key-top_navigation {margin-bottom: 12px !important;}
 
 /* Keep navigation items vertically centered */
 .st-key-top_navigation [data-testid="stPageLink"] {
