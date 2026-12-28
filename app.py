@@ -141,55 +141,67 @@ def render_hero():
         """,
         unsafe_allow_html=True)
 
+
 def render_featured_intro():
+
     image_path = (
         Path(__file__).resolve().parent
         / "assets"
         / "samples"
-        / "uap.jpg" )
+        / "uap.jpg"
+    )
+
     image_col, content_col = st.columns(
         [1.1, 1.4],
         gap="large",
-        vertical_alignment="center")
+        vertical_alignment="center"
+    )
+
     with image_col:
+
         if image_path.exists():
-            with st.container(key="overview_hero_image"):
-                st.image(
-                    str(image_path),
-                    width="stretch")
+            st.image(
+                str(image_path),
+                width="stretch"
+            )
         else:
             st.warning("Featured image not found.")
+
     with content_col:
-        st.markdown(
-            """
-            <div class="featured-eyebrow">
-                DISCOVER ARCHITECTURAL HERITAGE
-            </div>
 
-            <h2 class="featured-title">
-                Welcome to HeritageVision
-            </h2>
+        with st.container(border=True):
 
-            <p class="featured-description">
-                Explore and identify architectural heritage
-                elements through image classification powered
-                by deep learning.
-            </p>
+            st.markdown(
+                """
+                <div class="featured-eyebrow">
+                    ABOUT THE PROJECT
+                </div>
 
-            <p class="featured-description">
-                HeritageVision recognizes ten architectural
-                categories using two transfer learning models:
-                <strong>EfficientNetB0</strong> and
-                <strong>ResNet50</strong>.
-            </p>
+                <h2 class="featured-title">
+                    Discover Architectural Heritage
+                </h2>
 
-            <div class="featured-tags">
-                <span>10 Heritage Classes</span>
-                <span>Deep Learning</span>
-                <span>Transfer Learning</span>
-            </div>
-            """,
-            unsafe_allow_html=True)
+                <p class="featured-description">
+                    HeritageVision is a deep learning application
+                    developed to identify and classify architectural
+                    heritage elements from digital images.
+                </p>
+
+                <p class="featured-description">
+                    The application recognizes ten architectural
+                    categories using two transfer learning models:
+                    <strong>EfficientNetB0</strong> and
+                    <strong>ResNet50</strong>.
+                </p>
+
+                <div class="featured-tags">
+                    <span>10 Heritage Classes</span>
+                    <span>Deep Learning</span>
+                    <span>Transfer Learning</span>
+                </div>
+                """,
+                unsafe_allow_html=True
+            )
 
 # DATASET OVERVIEW
 def render_dataset_overview():
