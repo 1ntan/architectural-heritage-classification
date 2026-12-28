@@ -323,7 +323,9 @@ hr {border-color: var(--border);}
 .st-key-top_navigation [data-testid="stPageLink"] {
     width: 100% !important;
     min-width: 0 !important;
-    margin: 0 !important;}
+    margin: 5px 0 0 !important;
+    padding-top: 3px !important;
+    overflow: visible !important;}
 .st-key-top_navigation [data-testid="stPageLink"] a {
     display: flex !important;
     align-items: center !important;
