@@ -629,8 +629,7 @@ all_pages = [
     batch_page,
     camera_page,
     evaluation_page,
-    explainability_page,
-    about_page]
+    explainability_page]
 current_page = st.navigation(
     all_pages,
     position="hidden")
@@ -671,8 +670,7 @@ with st.container(key="top_navigation"):
             batch_page,
             camera_page,
             evaluation_page,
-            explainability_page,
-            about_page
+            explainability_page
         ]
 
         for page, column in zip(navigation_items, nav_columns):
@@ -681,9 +679,7 @@ with st.container(key="top_navigation"):
                     page,
                     label=page.title,
                     icon=page.icon,
-                    width="stretch"
-                )
-
+                    width="stretch")
 
 # =========================================================
 # RUN SELECTED PAGE
