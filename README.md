@@ -213,27 +213,39 @@ ResNet50        █████████████████████�
 
 ### Evaluation Artifacts
 
-Detailed evaluation results are available in the repository.
+Detailed evaluation results are provided for both trained models, including performance metrics, classification reports, confusion matrices, training curves, and test predictions.
 
-**EfficientNetB0**
+#### EfficientNetB0
 
-| File | Description |
-|---|---|
-| `metrics.json` | Overall evaluation metrics |
-| `classification_report.csv` | Per-class evaluation metrics |
-| `confusion_matrix.png` | Confusion matrix visualization |
-| `training_curves.png` | Training and validation curves |
-| `test_predictions.csv` | Individual test predictions |
+**Confusion Matrix**
 
-**ResNet50**
+![EfficientNetB0 Confusion Matrix](evaluation/efficientnetb0/confusion_matrix.png)
 
-| File | Description |
-|---|---|
-| `metrics.json` | Overall evaluation metrics |
-| `classification_report.csv` | Per-class evaluation metrics |
-| `confusion_matrix.png` | Confusion matrix visualization |
-| `training_curves.png` | Training and validation curves |
-| `test_predictions.csv` | Individual test predictions |
+**Training and Validation Curves**
+
+![EfficientNetB0 Training Curves](evaluation/efficientnetb0/training_curves.png)
+
+**Additional Evaluation Files**
+
+- `evaluation/efficientnetb0/metrics.json` — Overall evaluation metrics.
+- `evaluation/efficientnetb0/classification_report.csv` — Per-class evaluation metrics.
+- `evaluation/efficientnetb0/test_predictions.csv` — Individual test predictions.
+
+#### ResNet50
+
+**Confusion Matrix**
+
+![ResNet50 Confusion Matrix](evaluation/resnet50/confusion_matrix.png)
+
+**Training and Validation Curves**
+
+![ResNet50 Training Curves](evaluation/resnet50/training_curves.png)
+
+**Additional Evaluation Files**
+
+- `evaluation/resnet50/metrics.json` — Overall evaluation metrics.
+- `evaluation/resnet50/classification_report.csv` — Per-class evaluation metrics.
+- `evaluation/resnet50/test_predictions.csv` — Individual test predictions.
 
 ### Confusion Matrix
 
@@ -663,77 +675,6 @@ Potential future improvements include:
 - Improve inference efficiency.
 - Explore mobile and edge-device deployment.
 - Add prediction history and downloadable reports.
-
----
-
-## 📚 References
-
-### Dataset
-
-- Ikobzev. *Architectural Heritage Elements Dataset*. Kaggle. [Dataset Link](https://www.kaggle.com/datasets/ikobzev/architectural-heritage-elements-image64-dataset)
-
-### Model Architectures
-
-- Tan, M., & Le, Q. V. (2019). *EfficientNet: Rethinking Model Scaling for Convolutional Neural Networks*. International Conference on Machine Learning (ICML). [Paper](https://arxiv.org/abs/1905.11946)
-- He, K., Zhang, X., Ren, S., & Sun, J. (2016). *Deep Residual Learning for Image Recognition*. IEEE Conference on Computer Vision and Pattern Recognition (CVPR). [Paper](https://arxiv.org/abs/1512.03385)
-
-### Explainable AI
-
-- Selvaraju, R. R., et al. (2017). *Grad-CAM: Visual Explanations from Deep Networks via Gradient-Based Localization*. IEEE International Conference on Computer Vision (ICCV). [Paper](https://arxiv.org/abs/1610.02391)
-
-### Frameworks and Tools
-
-- [TensorFlow Documentation](https://www.tensorflow.org/)
-- [Keras Documentation](https://keras.io/)
-- [Streamlit Documentation](https://docs.streamlit.io/)
-- [Plotly Documentation](https://plotly.com/python/)
-
----
-
-## 👩‍💻 Contributors
-
-### Project Developer
-
-**Intan Dwi Rahmadhani**
-
-Responsibilities:
-- Deep learning model development and training.
-- Model evaluation and performance comparison.
-- Streamlit application development.
-- OOD detection integration.
-- Grad-CAM explainability implementation.
-- Project documentation.
-
-**Institution:** University of Muhammadiyah Malang
-
----
-
-## 📝 License
-
-The project license has not yet been specified.
-
-Please refer to the original dataset source for its applicable license and usage conditions.
-
----
-
-## 🙏 Acknowledgements
-
-This project was developed as part of the Machine Learning Final Practical Examination (UAP) at the University of Muhammadiyah Malang.
-
-Special thanks to:
-- The dataset contributors for providing the Architectural Heritage Elements Dataset.
-- The TensorFlow and Keras teams for their deep learning frameworks.
-- The Streamlit team for providing the web application framework.
-- The open-source community for the tools and libraries used in this project.
-
----
-
-## 📞 Contact
-
-**Project:** HeritageVision  
-**Developer:** Intan Dwi Rahmadhani  
-**GitHub Repository:** Add the verified repository URL here.  
-**Live Demo:** Not yet specified.
 
 ---
 
