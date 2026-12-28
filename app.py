@@ -142,19 +142,18 @@ def render_hero():
         """,
         unsafe_allow_html=True)
 
+
 def render_featured_intro():
     image_path = (
         Path(__file__).resolve().parent
         / "assets"
         / "samples"
-        / "uap.jpg"
-    )
+        / "uap.jpg")
 
     image_col, content_col = st.columns(
         [1.1, 1.4],
         gap="large",
-        vertical_alignment="center"
-    )
+        vertical_alignment="center")
 
     with image_col:
         if image_path.exists():
@@ -163,36 +162,37 @@ def render_featured_intro():
             st.warning("Featured image not found.")
 
     with content_col:
-        with st.container(border=True):
+        st.markdown(
+            """
+            <div class="featured-intro-card">
+                <div class="featured-intro-label">
+                    ABOUT THE PROJECT
+                </div>
 
-            st.caption("ABOUT THE PROJECT")
+                <h2>Discover Architectural Heritage</h2>
 
-            st.markdown(
-                "## Discover Architectural Heritage"
-            )
+                <p>
+                    HeritageVision is a deep learning application
+                    designed to identify and classify architectural
+                    heritage elements from digital images.
+                </p>
 
-            st.write(
-                "HeritageVision is a deep learning application "
-                "developed to identify and classify architectural "
-                "heritage elements from digital images."
-            )
+                <p>
+                    The application recognizes ten architectural
+                    categories using two transfer learning models:
+                    <strong>EfficientNetB0</strong> and
+                    <strong>ResNet50</strong>.
+                </p>
 
-            st.write(
-                "The application recognizes ten architectural "
-                "categories using two transfer learning models: "
-                "**EfficientNetB0** and **ResNet50**."
-            )
-
-            st.markdown(
-                """
-                <div style="display:flex; flex-wrap:wrap; gap:9px;">
+                <div class="featured-tags">
                     <span class="featured-tag">10 Heritage Classes</span>
                     <span class="featured-tag">Deep Learning</span>
                     <span class="featured-tag">Transfer Learning</span>
                 </div>
-                """,
-                unsafe_allow_html=True
-            )
+            </div>
+            """,
+            unsafe_allow_html=True
+        )
         
 # DATASET OVERVIEW
 def render_dataset_overview():
