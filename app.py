@@ -141,7 +141,9 @@ def render_hero():
         """,
         unsafe_allow_html=True)
 
+
 def render_featured_intro():
+
     image_path = (
         Path(__file__).resolve().parent
         / "assets"
