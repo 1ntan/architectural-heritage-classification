@@ -504,7 +504,7 @@ current_page = st.navigation(
 
 with st.container(key="top_navigation"):
     brand_col, menu_col = st.columns(
-        [1.35, 8.65],
+        [1.30, 6.70],
         gap="small",
         vertical_alignment="center")
     with brand_col:
@@ -522,7 +522,7 @@ with st.container(key="top_navigation"):
 
     with menu_col:
         menu_columns = st.columns(
-            [0.85, 1.5, 1.5, 1.55, 1.45, 1.25, 0.85],
+            [1.05, 1.55, 1.55, 1.60, 1.45, 1.30, 0.90],
             gap="small")
         navigation_items = [
             (overview_page, menu_columns[0]),
