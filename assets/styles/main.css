@@ -309,11 +309,21 @@ hr {border-color: var(--border);}
     font-size: 0.65rem;
     line-height: 1.2;}
 
-/* Navigation buttons */
+/* =========================================
+   HERITAGEVISION — RESPONSIVE TOP NAVIGATION
+   ========================================= */
+
+.st-key-top_navigation {
+    width: 100%;
+    max-width: 100%;
+}
+
+/* Navigation button */
 .st-key-top_navigation [data-testid="stPageLink"] {
     width: 100% !important;
     min-width: 0 !important;
-    margin: 0 !important;}
+    margin: 0 !important;
+}
 
 .st-key-top_navigation [data-testid="stPageLink"] a {
     display: flex !important;
@@ -324,7 +334,7 @@ hr {border-color: var(--border);}
     min-height: 42px !important;
     box-sizing: border-box !important;
 
-    padding: 0.4rem 0.35rem !important;
+    padding: 0.4rem 0.5rem !important;
 
     white-space: nowrap !important;
     overflow: visible !important;
@@ -335,12 +345,14 @@ hr {border-color: var(--border);}
 
     color: var(--charcoal) !important;
     font-size: 0.72rem !important;
-    line-height: 1.2 !important;}
+    line-height: 1.2 !important;
+}
 
 .st-key-top_navigation [data-testid="stPageLink"] a:hover {
     background: var(--sandstone) !important;
     border-color: var(--terracotta) !important;
-    color: #80583F !important;}
+    color: #80583F !important;
+}
 
 .st-key-top_navigation
 [data-testid="stPageLink"]
@@ -348,10 +360,21 @@ a[aria-current="page"] {
     background: var(--sage-light) !important;
     border-color: var(--sage) !important;
     color: #405B38 !important;
-    font-weight: 700 !important;}
+    font-weight: 700 !important;
+}
 
-/* Keep the page content close to the navigation */
-[data-testid="stMainBlockContainer"] {padding-top: 0.8rem !important;}
+/* Content spacing */
+[data-testid="stMainBlockContainer"] {
+    padding-top: 0.8rem !important;
+}
+
+/* Prevent horizontal overflow */
+.st-key-top_navigation,
+.st-key-top_navigation [data-testid="stHorizontalBlock"],
+.st-key-top_navigation [data-testid="column"] {
+    min-width: 0 !important;
+    max-width: 100% !important;
+}
 
 /* Smaller screens */
 @media screen and (max-width: 1100px) {
