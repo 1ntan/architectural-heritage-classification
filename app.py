@@ -504,7 +504,7 @@ current_page = st.navigation(
 
 # CUSTOM HEADER & TOP NAVIGATION
 with st.container(key="top_navigation"):
-    columns = t.columns(
+    columns = st.columns(
         [1.55, 1.05, 1.55, 1.55, 1.65, 1.55, 1.35, 0.85],
         gap="small",
         vertical_alignment="center")
