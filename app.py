@@ -379,7 +379,6 @@ def render_model_architectures():
 # CLASSIFICATION WORKFLOW
 
 def render_workflow():
-
     st.markdown("## How HeritageVision Works")
 
     st.markdown(
@@ -424,6 +423,74 @@ def render_workflow():
     for index, (number, title, description) in enumerate(workflow):
 
         with columns[index]:
+
+            st.markdown(
+                f"""
+                <div class="workflow-card">
+                    <div class="workflow-number">{number}</div>
+                    <h4>{title}</h4>
+                    <p>{description}</p>
+                </div>
+                """,
+                unsafe_allow_html=True
+            )
+
+# =========================================================
+# APPLICATION FEATURES
+# =========================================================
+
+def render_application_features():
+
+    st.markdown("## Application Features")
+
+    st.markdown(
+        """
+        <p class="section-description">
+            HeritageVision provides several features to support
+            architectural heritage image classification and analysis.
+        </p>
+        """,
+        unsafe_allow_html=True
+    )
+
+    features = [
+        (
+            "01",
+            "Image Classification",
+            "Classify a single uploaded image and view its "
+            "predicted architectural heritage category."
+        ),
+        (
+            "02",
+            "Batch Classification",
+            "Classify multiple images in one process and "
+            "review the prediction results."
+        ),
+        (
+            "03",
+            "Camera Classification",
+            "Capture or use an image from a camera input "
+            "for real-time classification."
+        ),
+        (
+            "04",
+            "Model Evaluation",
+            "Explore model performance through evaluation "
+            "metrics, confusion matrices, and classification reports."
+        ),
+        (
+            "05",
+            "Explainability",
+            "Visualize image regions that influence the "
+            "model's classification using Grad-CAM."
+        )
+    ]
+
+    columns = st.columns(3, gap="medium")
+
+    for index, (number, title, description) in enumerate(features):
+
+        with columns[index % 3]:
 
             st.markdown(
                 f"""
