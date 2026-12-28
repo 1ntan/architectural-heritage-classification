@@ -418,3 +418,15 @@ a[aria-current="page"] {
     .st-key-top_navigation
     [data-testid="stHorizontalBlock"] {lex-wrap: wrap !important;}
     [data-testid="stMainBlockContainer"] {padding-top: 1.5rem !important;}}
+
+/* Mengurangi jarak antara navigasi dan konten utama */
+.block-container,
+[data-testid="stMainBlockContainer"] {padding-top: 0.5rem !important;}
+
+/* Merapatkan area navigasi */
+.st-key-top_navigation {
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;}
+
+/* Mengurangi jarak awal konten setelah navigasi */
+.st-key-top_navigation + div {margin-top: 0 !important;}
