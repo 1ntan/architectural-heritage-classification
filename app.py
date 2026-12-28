@@ -504,7 +504,7 @@ current_page = st.navigation(
 
 with st.container(key="top_navigation"):
     brand_col, menu_col = st.columns(
-        [1.30, 6.70],
+        [1.35, 6.65],
         gap="small",
         vertical_alignment="center")
     with brand_col:
@@ -519,26 +519,21 @@ with st.container(key="top_navigation"):
             </div>
             """,
             unsafe_allow_html=True)
-
     with menu_col:
-        menu_columns = st.columns(
-            [1.05, 1.55, 1.55, 1.60, 1.45, 1.30, 0.90],
-            gap="small")
         navigation_items = [
-            (overview_page, menu_columns[0]),
-            (image_page, menu_columns[1]),
-            (batch_page, menu_columns[2]),
-            (camera_page, menu_columns[3]),
-            (evaluation_page, menu_columns[4]),
-            (explainability_page, menu_columns[5]),
-            (about_page, menu_columns[6])]
-        for page, column in navigation_items:
-            with column:
-                st.page_link(
-                    page,
-                    label=page.title,
-                    icon=page.icon,
-                    width="stretch")
+            overview_page,
+            image_page,
+            batch_page,
+            camera_page,
+            evaluation_page,
+            explainability_page,
+            about_page]
+        for page in navigation_items:
+            st.page_link(
+                page,
+                label=page.title,
+                icon=page.icon,
+                width="content")
 
 # RUN SELECTED PAGE
 current_page.run()
