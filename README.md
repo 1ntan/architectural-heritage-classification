@@ -101,6 +101,20 @@ The dataset contains ten architectural heritage categories:
 | 9 | Stained Glass |
 | 10 | Vault |
 
+### Sample Images
+
+The following examples illustrate the ten architectural heritage categories included in the dataset.
+
+| Altar | Apse | Bell Tower | Column | Dome (Inner) |
+|---|---|---|---|---|
+| <img src="assets/samples/altar.jpg" width="150" alt="Altar"> | <img src="assets/samples/Apse.jpg" width="150" alt="Apse"> | <img src="assets/samples/bell_tower.jpg" width="150" alt="Bell Tower"> | <img src="assets/samples/column.jpg" width="150" alt="Column"> | <img src="assets/samples/dome(inner).jpg" width="150" alt="Dome Inner"> |
+
+| Dome (Outer) | Flying Buttress | Gargoyle | Stained Glass | Vault |
+|---|---|---|---|---|
+| <img src="assets/samples/dome(outer).jpg" width="150" alt="Dome Outer"> | <img src="assets/samples/flying_buttress.jpg" width="150" alt="Flying Buttress"> | <img src="assets/samples/gargoyle.jpg" width="150" alt="Gargoyle"> | <img src="assets/samples/stained_glass.jpg" width="150" alt="Stained Glass"> | <img src="assets/samples/vault.jpg" width="150" alt="Vault"> |
+
+These images are representative examples from the dataset and are provided to help readers visually understand each classification category.
+
 ### Dataset Split
 
 The dataset was divided into training, validation, and testing subsets.
