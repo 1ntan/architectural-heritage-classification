@@ -16,12 +16,12 @@ from utils.preprocessing import preprocess_image
 
 st.markdown(
     """
-    <div class="image-hero">
-        <div class="image-eyebrow">
+    <div class="hero-section">
+        <div class="hero-eyebrow">
             COMPUTER VISION · EXPLAINABILITY
         </div>
-        <h1>Explainable AI - Grad-CAM</h1>
-        <p>
+        <h1 class="main-title">Explainable AI - Grad-CAM</h1>
+        <p class="subtitle">
             Visualize the image regions that influence
             the model's classification predictions.
         </p>
@@ -29,6 +29,8 @@ st.markdown(
     """,
     unsafe_allow_html=True
 )
+
+st.divider()
 
 
 # =====================================================
