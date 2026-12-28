@@ -141,9 +141,7 @@ def render_hero():
         """,
         unsafe_allow_html=True)
 
-
 def render_featured_intro():
-
     image_path = (
         Path(__file__).resolve().parent
         / "assets"
@@ -158,50 +156,79 @@ def render_featured_intro():
     )
 
     with image_col:
-
         if image_path.exists():
-            st.image(
-                str(image_path),
-                width="stretch"
-            )
+            st.image(str(image_path), width="stretch")
         else:
             st.warning("Featured image not found.")
 
     with content_col:
-
-        with st.container(border=True):
-
-            st.markdown(
-                """
-                <div class="featured-eyebrow">
+        st.markdown(
+            """
+            <div style="
+                background: #FFFCF6;
+                border: 1px solid #DDD2C0;
+                border-radius: 14px;
+                padding: 30px 32px;
+                min-height: 270px;
+                box-sizing: border-box;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+            ">
+                <div style="
+                    color: #687653;
+                    font-size: 0.72rem;
+                    font-weight: 800;
+                    letter-spacing: 2px;
+                    margin-bottom: 16px;
+                ">
                     ABOUT THE PROJECT
                 </div>
 
-                <h2 class="featured-title">
+                <h2 style="
+                    color: #403A32;
+                    font-size: 1.8rem;
+                    margin: 0 0 18px 0;
+                ">
                     Discover Architectural Heritage
                 </h2>
 
-                <p class="featured-description">
+                <p style="
+                    color: #625747;
+                    font-size: 0.96rem;
+                    line-height: 1.8;
+                    margin-bottom: 14px;
+                ">
                     HeritageVision is a deep learning application
                     developed to identify and classify architectural
                     heritage elements from digital images.
                 </p>
 
-                <p class="featured-description">
+                <p style="
+                    color: #625747;
+                    font-size: 0.96rem;
+                    line-height: 1.8;
+                    margin-bottom: 20px;
+                ">
                     The application recognizes ten architectural
                     categories using two transfer learning models:
                     <strong>EfficientNetB0</strong> and
                     <strong>ResNet50</strong>.
                 </p>
 
-                <div class="featured-tags">
-                    <span>10 Heritage Classes</span>
-                    <span>Deep Learning</span>
-                    <span>Transfer Learning</span>
+                <div style="
+                    display: flex;
+                    flex-wrap: wrap;
+                    gap: 9px;
+                ">
+                    <span class="featured-tag">10 Heritage Classes</span>
+                    <span class="featured-tag">Deep Learning</span>
+                    <span class="featured-tag">Transfer Learning</span>
                 </div>
-                """,
-                unsafe_allow_html=True
-            )
+            </div>
+            """,
+            unsafe_allow_html=True
+        )
 
 # DATASET OVERVIEW
 def render_dataset_overview():
