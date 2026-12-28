@@ -502,146 +502,12 @@ current_page = st.navigation(
     all_pages,
     position="hidden")
 
-/* =====================================================
-   CUSTOM HEADER & TOP NAVIGATION
-   ===================================================== */
-
-/* Keep native Streamlit toolbar visible */
-header[data-testid="stHeader"] {
-    display: flex !important;
-    visibility: visible !important;
-    background: #F5F0E6 !important;
-    z-index: 100 !important;
-}
-
-div[data-testid="stToolbar"] {
-    display: flex !important;
-    visibility: visible !important;
-}
-
-/* Brand */
-.top-brand {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    height: 48px;
-    white-space: nowrap;
-}
-
-.top-brand-icon {
-    font-size: 2.5rem;
-    line-height: 1;
-}
-
-.top-brand-text {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 3px;
-}
-
-.top-brand-text strong {
-    color: #80583F;
-    font-size: 1.05rem;
-    font-weight: 800;
-    line-height: 1.2;
-}
-
-.top-brand-text small {
-    color: #766754;
-    font-size: 0.7rem;
-    line-height: 1.2;
-}
-
-/* Navigation container */
-.st-key-top_navigation {
-    position: fixed !important;
-    top: 0 !important;
-    left: 0 !important;
-    right: 360px !important;
-    width: auto !important;
-    max-width: none !important;
-    box-sizing: border-box !important;
-    z-index: 90 !important;
-
-    background: #F5F0E6 !important;
-    border-bottom: 1px solid #DED4C5;
-    padding: 0.45rem 1.5rem 0.45rem 2rem !important;
-
-    overflow: visible !important;
-}
-
-.st-key-top_navigation > div {
-    width: 100% !important;
-    max-width: 100% !important;
-    min-width: 0 !important;
-}
-
-.st-key-top_navigation [data-testid="stHorizontalBlock"] {
-    align-items: center !important;
-    gap: 0.55rem !important;
-}
-
-/* Navigation links */
-.st-key-top_navigation [data-testid="stPageLink"] {
-    margin: 0 !important;
-}
-
-.st-key-top_navigation [data-testid="stPageLink"] a {
-    min-height: 42px !important;
-    padding: 0.35rem 0.4rem !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    white-space: nowrap !important;
-
-    background: #FFFCF6 !important;
-    border: 1px solid #DED4C5 !important;
-    border-radius: 9px !important;
-
-    color: #40372E !important;
-    font-size: 0.76rem !important;
-}
-
-.st-key-top_navigation [data-testid="stPageLink"] a:hover {
-    background: #EEE8DA !important;
-    border-color: #A97857 !important;
-    color: #80583F !important;
-}
-
-.st-key-top_navigation [data-testid="stPageLink"] a[aria-current="page"] {
-    background: #EAEBDD !important;
-    border-color: #879477 !important;
-    color: #405B38 !important;
-    font-weight: 700 !important;
-}
-
-/* Reserve space for fixed navigation */
-[data-testid="stMainBlockContainer"] {
-    padding-top: 5.5rem !important;
-}
-
-/* Responsive */
-@media screen and (max-width: 1200px) {
-    .st-key-top_navigation {
-        right: 300px !important;
-        padding-left: 1rem !important;
-        padding-right: 1rem !important;
-        overflow-x: auto !important;
-    }
-
-    .top-brand-icon {
-        font-size: 2.1rem;
-    }
-}
 
 with st.container(key="top_navigation"):
-
     brand_col, menu_col = st.columns(
         [1.15, 6.85],
         gap="small",
-        vertical_alignment="center"
-    )
+        vertical_alignment="center")
 
     with brand_col:
         st.markdown(
@@ -654,15 +520,12 @@ with st.container(key="top_navigation"):
                 </div>
             </div>
             """,
-            unsafe_allow_html=True
-        )
+            unsafe_allow_html=True)
 
     with menu_col:
-
         menu_columns = st.columns(
             [0.85, 1.5, 1.5, 1.55, 1.45, 1.25, 0.85],
-            gap="small"
-        )
+            gap="small")
 
         navigation_items = [
             (overview_page, menu_columns[0]),
@@ -671,8 +534,7 @@ with st.container(key="top_navigation"):
             (camera_page, menu_columns[3]),
             (evaluation_page, menu_columns[4]),
             (explainability_page, menu_columns[5]),
-            (about_page, menu_columns[6])
-        ]
+            (about_page, menu_columns[6])]
 
         for page, column in navigation_items:
             with column:
@@ -680,9 +542,7 @@ with st.container(key="top_navigation"):
                     page,
                     label=page.title,
                     icon=page.icon,
-                    width="stretch"
-                )
-# =========================================================
+                    width="stretch")
+                
 # RUN SELECTED PAGE
-# =========================================================
 current_page.run()
