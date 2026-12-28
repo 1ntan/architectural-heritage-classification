@@ -161,38 +161,40 @@ def render_featured_intro():
         else:
             st.warning("Featured image not found.")
 
+   
     with content_col:
+        featured_html = """
+<div class="featured-intro-card">
+    <div class="featured-intro-label">ABOUT THE PROJECT</div>
+
+    <h2>Discover Architectural Heritage</h2>
+
+    <p>
+        HeritageVision is a deep learning application designed
+        to identify and classify architectural heritage
+        elements from digital images.
+    </p>
+
+    <p>
+        The application recognizes ten architectural categories
+        using two transfer learning models:
+        <strong>EfficientNetB0</strong> and
+        <strong>ResNet50</strong>.
+    </p>
+
+    <div class="featured-tags">
+        <span class="featured-tag">10 Heritage Classes</span>
+        <span class="featured-tag">Deep Learning</span>
+        <span class="featured-tag">Transfer Learning</span>
+    </div>
+</div>
+"""
+
         st.markdown(
-            """
-            <div class="featured-intro-card">
-                <div class="featured-intro-label">
-                    ABOUT THE PROJECT
-                </div>
-
-                <h2>Discover Architectural Heritage</h2>
-
-                <p>
-                    HeritageVision is a deep learning application
-                    designed to identify and classify architectural
-                    heritage elements from digital images.
-                </p>
-
-                <p>
-                    The application recognizes ten architectural
-                    categories using two transfer learning models:
-                    <strong>EfficientNetB0</strong> and
-                    <strong>ResNet50</strong>.
-                </p>
-
-                <div class="featured-tags">
-                    <span class="featured-tag">10 Heritage Classes</span>
-                    <span class="featured-tag">Deep Learning</span>
-                    <span class="featured-tag">Transfer Learning</span>
-                </div>
-            </div>
-            """,
+            featured_html,
             unsafe_allow_html=True
         )
+
         
 # DATASET OVERVIEW
 def render_dataset_overview():
