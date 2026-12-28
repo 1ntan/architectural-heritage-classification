@@ -470,7 +470,7 @@ def render_application_features():
             "03",
             "Camera Classification",
             "Capture or use an image from a camera input "
-            "for real-time classification."
+            "for classification."
         ),
         (
             "04",
@@ -481,8 +481,8 @@ def render_application_features():
         (
             "05",
             "Explainability",
-            "Visualize image regions that influence the "
-            "model's classification using Grad-CAM."
+            "Visualize image regions that influence predictions "
+            "using Grad-CAM."
         )
     ]
 
@@ -494,8 +494,8 @@ def render_application_features():
 
             st.markdown(
                 f"""
-                <div class="workflow-card">
-                    <div class="workflow-number">{number}</div>
+                <div class="feature-card">
+                    <div class="feature-number">{number}</div>
                     <h4>{title}</h4>
                     <p>{description}</p>
                 </div>
