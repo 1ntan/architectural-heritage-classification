@@ -142,7 +142,6 @@ def render_hero():
         """,
         unsafe_allow_html=True)
 
-
 def render_featured_intro():
     image_path = (
         Path(__file__).resolve().parent
@@ -161,7 +160,6 @@ def render_featured_intro():
         else:
             st.warning("Featured image not found.")
 
-   
     with content_col:
         featured_html = """
 <div class="featured-intro-card">
@@ -189,12 +187,7 @@ def render_featured_intro():
     </div>
 </div>
 """
-
-        st.markdown(
-            featured_html,
-            unsafe_allow_html=True
-        )
-
+        st.html(featured_html)
         
 # DATASET OVERVIEW
 def render_dataset_overview():
