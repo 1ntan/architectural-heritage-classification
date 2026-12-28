@@ -382,8 +382,14 @@ a[aria-current="page"] {
 .st-key-top_navigation [data-testid="stHorizontalBlock"],
 .st-key-top_navigation [data-testid="column"] {overflow: visible !important;}
 
-/* Reduce spacing around dividers on Explainability page */
+/* Compact spacing for page sections */
 [data-testid="stMainBlockContainer"] hr {
-    margin-top: 0.5rem !important;
+    margin-top: 0.2rem !important;
+    margin-bottom: 0.2rem !important;
+}
+
+/* Reduce heading spacing */
+[data-testid="stMainBlockContainer"] h2 {
+    margin-top: 0.4rem !important;
     margin-bottom: 0.5rem !important;
 }
