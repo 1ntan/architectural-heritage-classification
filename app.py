@@ -740,17 +740,16 @@ st.markdown(
     }
 
     /* Navigation container */
-    .st-key-top_navigation {
+   .st-key-top_navigation {
         position: fixed !important;
         top: 0 !important;
         left: 0 !important;
-        right: 0 !important;
-        z-index: 999990 !important;
-
+        right: 340px !important;
+        z-index: 10 !important;
+    
         background: #F5F0E6 !important;
         border-bottom: 1px solid #DED4C5;
-        padding: 0.65rem 2.6rem 0.65rem 2.6rem !important;
-        padding-right: 340px !important;
+        padding: 0.65rem 1.5rem 0.65rem 2.6rem !important;
     }
 
     /* Navigation links */
