@@ -182,8 +182,8 @@ def render_featured_intro():
 
     <div class="featured-tags">
         <span class="featured-tag">10 Heritage Classes</span>
-        <span class="featured-tag">Deep Learning</span>
-        <span class="featured-tag">Transfer Learning</span>
+        <span class="featured-tag">EfficientNetB0/span>
+        <span class="featured-tag">ResNet50<</span>
     </div>
 </div>
 """
