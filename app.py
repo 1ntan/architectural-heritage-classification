@@ -418,8 +418,11 @@ def render_model_architectures():
             unsafe_allow_html=True)
 
 # CLASSIFICATION WORKFLOW
+
 def render_workflow():
+
     st.markdown("## How HeritageVision Works")
+
     st.markdown(
         """
         <p class="section-description">
@@ -427,30 +430,42 @@ def render_workflow():
             main stages.
         </p>
         """,
-        unsafe_allow_html=True)
+        unsafe_allow_html=True
+    )
 
     workflow = [
-        ("01",
+        (
+            "01",
             "Image Input",
             "Upload an architectural heritage image "
-            "through the application."),
-        ("02",
+            "through the application."
+        ),
+        (
+            "02",
             "Image Preprocessing",
             "Convert the image to RGB and resize it "
-            "to 224 × 224 pixels."),
-        ("03",
+            "to 224 × 224 pixels."
+        ),
+        (
+            "03",
             "Deep Learning Prediction",
             "Process the image using EfficientNetB0 "
-            "or ResNet50.",)
-        ("04",
+            "or ResNet50."
+        ),
+        (
+            "04",
             "Classification Result",
             "Display the predicted class, confidence "
-            "score, and prediction analysis.")]
+            "score, and prediction analysis."
+        )
+    ]
 
     columns = st.columns(4, gap="medium")
 
     for index, (number, title, description) in enumerate(workflow):
+
         with columns[index]:
+
             st.markdown(
                 f"""
                 <div class="workflow-card">
@@ -459,7 +474,8 @@ def render_workflow():
                     <p>{description}</p>
                 </div>
                 """,
-                unsafe_allow_html=True)
+                unsafe_allow_html=True
+            )
 
 # FOOTER
 def render_footer():
